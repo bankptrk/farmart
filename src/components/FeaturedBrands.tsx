@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface BrandCard {
@@ -14,37 +15,21 @@ interface BrandCard {
 
 export default function FeaturedBrands() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [brandOffers, setBrandOffers] = useState<BrandCard[]>([]);
 
-  const brandOffers: BrandCard[] = [
-    {
-      id: "brand-1",
-      tag: "FOOD POUCH",
-      title: "New Snacks Release",
-      bgColor: "bg-[#e8e4f8]", // soft lavender
-      image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=400&q=80",
-    },
-    {
-      id: "brand-2",
-      tag: "TEA 100%",
-      title: "Happy Tea 100% Organic, From $29.9",
-      bgColor: "bg-[#eee9df]", // soft sand beige
-      image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=400&q=80",
-    },
-    {
-      id: "brand-3",
-      tag: "SODA DRINKS",
-      title: "Soda Can Box 24 Pieces - 30% OFF",
-      bgColor: "bg-[#d8eef5]", // soft sky blue
-      image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80",
-    },
-    {
-      id: "brand-4",
-      tag: "PREMIUM",
-      title: "Fresh Meat Sausage, BUY 2 GET 1!",
-      bgColor: "bg-[#d9ede2]", // soft mint sage
-      image: "https://images.unsplash.com/photo-1588347818036-558601350947?auto=format&fit=crop&w=400&q=80",
-    },
-  ];
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/brands/offers", { signal: controller.signal })
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data.offers)) {
+          setBrandOffers(data.offers);
+        }
+      })
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, []);
 
   const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
@@ -62,13 +47,13 @@ export default function FeaturedBrands() {
         </h2>
 
         <div className="flex items-center gap-4">
-          <a
-            href="#all-offers"
+          <Link
+            href="/products?onSale=true"
             className="text-xs font-semibold text-gray-400 hover:text-amber-600 flex items-center gap-1 transition-colors"
           >
             <span>All Offers</span>
             <ChevronRight className="w-3.5 h-3.5" />
-          </a>
+          </Link>
 
           {/* Navigation Arrows */}
           <div className="flex items-center gap-1">
@@ -97,38 +82,46 @@ export default function FeaturedBrands() {
         ref={scrollContainerRef}
         className="grid grid-flow-col auto-cols-[280px] sm:auto-cols-[300px] lg:grid-flow-row lg:grid-cols-4 gap-4 overflow-x-auto no-scrollbar py-1"
       >
-        {brandOffers.map((card) => (
-          <div
-            key={card.id}
-            className="group cursor-pointer rounded-2xl overflow-hidden bg-white border border-gray-100/90 hover:shadow-md transition-all duration-300 flex flex-col"
-          >
-            {/* Top Color Box with product image */}
-            <div
-              className={`relative ${card.bgColor} h-48 w-full flex items-center justify-center p-4 transition-transform duration-300 group-hover:scale-[1.02]`}
-            >
-              <div className="relative w-40 h-36">
-                <Image
-                  src={card.image}
-                  alt={card.title}
-                  fill
-                  className="object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-            </div>
+        {brandOffers.length === 0
+          ? Array.from({ length: 4 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="h-64 rounded-2xl bg-white border border-gray-100 animate-pulse"
+              />
+            ))
+          : brandOffers.map((card) => (
+              <Link
+                key={card.id}
+                href="/products?onSale=true"
+                className="group cursor-pointer rounded-2xl overflow-hidden bg-white border border-gray-100/90 hover:shadow-md transition-all duration-300 flex flex-col"
+              >
+                {/* Top Color Box with product image */}
+                <div
+                  className={`relative ${card.bgColor} h-48 w-full flex items-center justify-center p-4 transition-transform duration-300 group-hover:scale-[1.02]`}
+                >
+                  <div className="relative w-40 h-36">
+                    <Image
+                      src={card.image}
+                      alt={card.title}
+                      fill
+                      className="object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                </div>
 
-            {/* Bottom Info text */}
-            <div className="p-4 bg-white flex flex-col flex-1 justify-between">
-              <div>
-                <span className="text-[10px] font-bold tracking-wider text-gray-400 uppercase block mb-1">
-                  {card.tag}
-                </span>
-                <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-amber-600 line-clamp-2 leading-snug">
-                  {card.title}
-                </h3>
-              </div>
-            </div>
-          </div>
-        ))}
+                {/* Bottom Info text */}
+                <div className="p-4 bg-white flex flex-col flex-1 justify-between">
+                  <div>
+                    <span className="text-[10px] font-bold tracking-wider text-gray-400 uppercase block mb-1">
+                      {card.tag}
+                    </span>
+                    <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-amber-600 line-clamp-2 leading-snug">
+                      {card.title}
+                    </h3>
+                  </div>
+                </div>
+              </Link>
+            ))}
       </div>
     </section>
   );

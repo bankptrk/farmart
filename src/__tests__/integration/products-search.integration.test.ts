@@ -1,0 +1,193 @@
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { NextRequest } from "next/server";
+import { resetDbForTesting } from "@/lib/db";
+import { GET as getProducts } from "@/app/api/products/route";
+import { GET as getBestSellers } from "@/app/api/products/best-sellers/route";
+import { GET as getJustLanding } from "@/app/api/products/just-landing/route";
+import type { Product } from "@/types/product";
+
+function makeReq(pathWithQuery: string) {
+  return new NextRequest(`http://localhost:3000${pathWithQuery}`);
+}
+
+describe("Products & Search API Integration Tests", () => {
+  beforeEach(() => {
+    process.env.FARMART_DB_PATH = ":memory:";
+    resetDbForTesting();
+  });
+
+  afterEach(() => {
+    resetDbForTesting();
+    delete process.env.FARMART_DB_PATH;
+  });
+
+  describe("GET /api/products (Search, Filter, Sort, Pagination, Facets)", () => {
+    it("returns paginated catalog products with facets by default", async () => {
+      const res = await getProducts(makeReq("/api/products"));
+      expect(res.status).toBe(200);
+
+      const data = await res.json();
+      expect(data.items).toHaveLength(12);
+      expect(data.pagination).toEqual({
+        page: 1,
+        limit: 12,
+        totalItems: 24,
+        totalPages: 2,
+      });
+      expect(data.facets.categories[0]).toEqual({ name: "All", count: 24 });
+      expect(data.facets.brands.length).toBeGreaterThan(0);
+    });
+
+    it("searches across product name, brand, category, and description", async () => {
+      const res = await getProducts(makeReq("/api/products?q=salmon"));
+      expect(res.status).toBe(200);
+
+      const data = await res.json();
+      expect(data.pagination.totalItems).toBe(2);
+      const ids = data.items.map((p: Product) => p.id);
+      expect(ids).toEqual(expect.arrayContaining(["prod-3", "prod-12"]));
+    });
+
+    it("filters by category case-insensitively", async () => {
+      const res = await getProducts(
+        makeReq("/api/products?category=fruits%20%26%20vegetables")
+      );
+      const data = await res.json();
+
+      expect(data.items.length).toBeGreaterThan(0);
+      for (const item of data.items as Product[]) {
+        expect(item.category).toBe("Fruits & Vegetables");
+      }
+    });
+
+    it("filters by multiple brands, price range, and minimum rating", async () => {
+      const res = await getProducts(
+        makeReq(
+          "/api/products?brands=Farmart,Green%20Harvest&minPrice=4&maxPrice=10&minRating=5"
+        )
+      );
+      const data = await res.json();
+
+      expect(data.items.length).toBeGreaterThan(0);
+      for (const item of data.items as Product[]) {
+        expect(["Farmart", "Green Harvest"]).toContain(item.brand);
+        expect(item.price).toBeGreaterThanOrEqual(4);
+        expect(item.price).toBeLessThanOrEqual(10);
+        expect(item.rating).toBeGreaterThanOrEqual(5);
+      }
+    });
+
+    it("filters out-of-stock products when inStockOnly=true", async () => {
+      const allRes = await getProducts(
+        makeReq("/api/products?category=Raw%20Meats&limit=20")
+      );
+      const allData = await allRes.json();
+      expect(allData.items.some((p: Product) => p.id === "prod-21")).toBe(true);
+
+      const inStockRes = await getProducts(
+        makeReq("/api/products?category=Raw%20Meats&inStockOnly=true&limit=20")
+      );
+      const inStockData = await inStockRes.json();
+      expect(inStockData.items.some((p: Product) => p.id === "prod-21")).toBe(
+        false
+      );
+      for (const item of inStockData.items as Product[]) {
+        expect(item.inStock).toBe(true);
+      }
+    });
+
+    it("filters discounted products when onSaleOnly=true", async () => {
+      const res = await getProducts(
+        makeReq("/api/products?onSaleOnly=true&limit=30")
+      );
+      const data = await res.json();
+      expect(data.items.length).toBeGreaterThan(0);
+      for (const item of data.items as Product[]) {
+        expect(item.discount).toBeTruthy();
+      }
+    });
+
+    it("sorts by price-low, price-high, rating, discount, and newest", async () => {
+      const lowRes = await (
+        await getProducts(makeReq("/api/products?sort=price-low&limit=24"))
+      ).json();
+      for (let i = 1; i < lowRes.items.length; i++) {
+        expect(lowRes.items[i].price).toBeGreaterThanOrEqual(
+          lowRes.items[i - 1].price
+        );
+      }
+
+      const highRes = await (
+        await getProducts(makeReq("/api/products?sort=price-high&limit=24"))
+      ).json();
+      for (let i = 1; i < highRes.items.length; i++) {
+        expect(highRes.items[i].price).toBeLessThanOrEqual(
+          highRes.items[i - 1].price
+        );
+      }
+
+      const newestRes = await (
+        await getProducts(makeReq("/api/products?sort=newest&limit=5"))
+      ).json();
+      expect(newestRes.items[0].id).toBe("prod-24");
+    });
+
+    it("handles custom pagination and empty search results gracefully", async () => {
+      const page2 = await (
+        await getProducts(makeReq("/api/products?page=2&limit=5"))
+      ).json();
+      expect(page2.items).toHaveLength(5);
+      expect(page2.pagination).toEqual({
+        page: 2,
+        limit: 5,
+        totalItems: 24,
+        totalPages: 5,
+      });
+
+      const empty = await (
+        await getProducts(makeReq("/api/products?q=nonexistent_xyz_product"))
+      ).json();
+      expect(empty.items).toEqual([]);
+      expect(empty.pagination.totalItems).toBe(0);
+      expect(empty.pagination.totalPages).toBe(0);
+    });
+  });
+
+  describe("GET /api/products/best-sellers", () => {
+    it("returns featured best seller and up to 5 items", async () => {
+      const res = await getBestSellers(makeReq("/api/products/best-sellers"));
+      expect(res.status).toBe(200);
+
+      const data = await res.json();
+      expect(data.featured.id).toBe("bestseller-featured");
+      expect(data.items).toHaveLength(5);
+    });
+
+    it("filters by category and normalizes '&' vs 'and'", async () => {
+      const res = await getBestSellers(
+        makeReq("/api/products/best-sellers?category=Coffees%20%26%20Teas")
+      );
+      const data = await res.json();
+
+      expect(data.items).toHaveLength(1);
+      expect(data.items[0].id).toBe("bs-3");
+    });
+  });
+
+  describe("GET /api/products/just-landing", () => {
+    it("returns up to 7 newly landed products and supports category + limit", async () => {
+      const allData = await (
+        await getJustLanding(makeReq("/api/products/just-landing"))
+      ).json();
+      expect(allData.items).toHaveLength(7);
+
+      const filteredData = await (
+        await getJustLanding(
+          makeReq("/api/products/just-landing?category=Coffees%20and%20Teas&limit=1")
+        )
+      ).json();
+      expect(filteredData.items).toHaveLength(1);
+      expect(filteredData.items[0].category).toBe("Coffees and Teas");
+    });
+  });
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
-const categories = [
+const defaultCategories = [
   "All Categories",
   "Fruits & Vegetables",
   "Breads & Sweets",
@@ -34,10 +34,28 @@ const categories = [
 export default function Header() {
   const router = useRouter();
   const { cartCount, cartTotal, wishlistCount } = useCart();
-  const [selectedCategory, setSelectedCategory] = useState("ALL CATEGORIES");
+  const [categories, setCategories] = useState<string[]>(defaultCategories);
+  const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
   const [isShopCategoryOpen, setIsShopCategoryOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/categories", { signal: controller.signal })
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data.categories) && data.categories.length > 0) {
+          setCategories([
+            "All Categories",
+            ...data.categories.map((c: { name: string }) => c.name),
+          ]);
+        }
+      })
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, []);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,10 +63,11 @@ export default function Header() {
     if (searchQuery.trim()) {
       params.set("q", searchQuery.trim());
     }
-    if (selectedCategory !== "ALL CATEGORIES") {
+    if (selectedCategory !== "All Categories") {
       params.set("category", selectedCategory);
     }
-    router.push(`/products?${params.toString()}`);
+    const queryString = params.toString();
+    router.push(queryString ? `/products?${queryString}` : "/products");
   };
 
   return (
@@ -101,13 +120,13 @@ export default function Header() {
                       key={cat}
                       type="button"
                       onClick={() => {
-                        setSelectedCategory(cat.toUpperCase());
+                        setSelectedCategory(cat);
                         setIsCategoryDropdownOpen(false);
                       }}
                       className="w-full text-left px-4 py-2 hover:bg-amber-50 hover:text-amber-700 flex items-center justify-between transition-colors cursor-pointer"
                     >
                       {cat}
-                      {selectedCategory === cat.toUpperCase() && (
+                      {selectedCategory === cat && (
                         <Check className="w-3.5 h-3.5 text-amber-500" />
                       )}
                     </button>

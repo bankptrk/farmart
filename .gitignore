@@ -45,3 +45,7 @@ storybook-static
 
 # impeccable local configs
 .impeccable/*.local.json
+
+# local sqlite database & raw test json
+/data/*.db*
+/data/test-results.json

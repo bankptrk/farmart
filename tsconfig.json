@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "vitest/config": ["./node_modules/vitest/dist/config.d.ts"]
     }
   },
   "include": [

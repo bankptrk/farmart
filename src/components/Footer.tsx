@@ -1,8 +1,40 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
 
 export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [couponCode, setCouponCode] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitting(true);
+    setErrorMessage(null);
+    try {
+      const res = await fetch("/api/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMessage(data.message || "Could not subscribe.");
+      } else {
+        setCouponCode(data.couponCode || "NEWSLETTER10");
+        setEmail("");
+      }
+    } catch {
+      setErrorMessage("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <footer className="w-full bg-white border-t border-gray-100 mt-12">
       {/* Upper Newsletter Bar */}
@@ -17,23 +49,46 @@ export default function Footer() {
             </p>
           </div>
           <div className="w-full md:w-auto flex-1 max-w-md">
-            <form onSubmit={(e) => e.preventDefault()} className="flex items-center gap-2">
-              <div className="relative flex-1">
-                <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
-                <input
-                  type="email"
-                  placeholder="Enter your email address"
-                  className="w-full bg-white border border-gray-200 rounded-lg pl-9 pr-4 py-2.5 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-amber-400 shadow-2xs"
-                />
+            {couponCode ? (
+              <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg px-4 py-2.5 text-xs font-semibold">
+                <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>
+                  Subscribed! Use code{" "}
+                  <strong className="font-mono">{couponCode}</strong> for £10
+                  off.
+                </span>
               </div>
-              <button
-                type="submit"
-                className="bg-[#fab528] hover:bg-[#e59d12] text-gray-900 font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-lg transition-colors flex items-center gap-1.5 shrink-0"
+            ) : (
+              <form
+                onSubmit={handleSubscribe}
+                className="flex items-center gap-2"
               >
-                <span>Subscribe</span>
-                <Send className="w-3.5 h-3.5" />
-              </button>
-            </form>
+                <div className="relative flex-1">
+                  <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email address"
+                    className="w-full bg-white border border-gray-200 rounded-lg pl-9 pr-4 py-2.5 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-amber-400 shadow-2xs"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="bg-[#fab528] hover:bg-[#e59d12] disabled:opacity-60 text-gray-900 font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-lg transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
+                >
+                  <span>{submitting ? "Sending..." : "Subscribe"}</span>
+                  <Send className="w-3.5 h-3.5" />
+                </button>
+              </form>
+            )}
+            {errorMessage && (
+              <p className="text-[11px] text-red-600 mt-1.5 font-medium">
+                {errorMessage}
+              </p>
+            )}
           </div>
         </div>
       </div>

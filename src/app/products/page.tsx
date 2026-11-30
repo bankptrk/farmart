@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, Suspense } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import {
@@ -28,7 +28,6 @@ import ProductFilters, { CategoryCount, BrandCount } from "@/components/ProductF
 import Pagination from "@/components/Pagination";
 import Dialog from "@/components/Dialog";
 import { Product, ProductSortOption, FilterState } from "@/types/product";
-import { mockProducts } from "@/data/products";
 
 // Department pastel colors mapping from DESIGN.md Section 2.4
 const departmentTheme: Record<string, { bg: string; text: string; desc: string }> = {
@@ -79,11 +78,15 @@ const departmentTheme: Record<string, { bg: string; text: string; desc: string }
   },
 };
 
-function ProductsCatalogContent() {
-  const searchParams = useSearchParams();
-  const initialCategory = searchParams.get("category") || "All";
-  const initialSearch = searchParams.get("q") || "";
-
+function ProductsCatalogContent({
+  initialCategory,
+  initialSearch,
+  initialOnSale,
+}: {
+  initialCategory: string;
+  initialSearch: string;
+  initialOnSale: boolean;
+}) {
   const { addToCart } = useCart();
 
   // Filter state
@@ -94,7 +97,7 @@ function ProductsCatalogContent() {
     brands: [],
     minRating: null,
     inStockOnly: false,
-    onSaleOnly: false,
+    onSaleOnly: initialOnSale,
   });
 
   // Display state
@@ -103,132 +106,83 @@ function ProductsCatalogContent() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(12);
 
+  // API response state
+  const [paginatedProducts, setPaginatedProducts] = useState<Product[]>([]);
+  const [totalItems, setTotalItems] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
+  const [categoryCounts, setCategoryCounts] = useState<CategoryCount[]>([]);
+  const [brandCounts, setBrandCounts] = useState<BrandCount[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
   // Modals state
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quickViewQty, setQuickViewQty] = useState(1);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
-  // Compute category item counts
-  const categoryCounts = useMemo<CategoryCount[]>(() => {
-    const counts: Record<string, number> = { All: mockProducts.length };
-    mockProducts.forEach((p) => {
-      counts[p.category] = (counts[p.category] || 0) + 1;
-    });
-
-    const categoryList = [
-      "All",
-      "Fruits & Vegetables",
-      "Breads & Sweets",
-      "Frozen Seafoods",
-      "Raw Meats",
-      "Coffees and Teas",
-      "Milks and Dairies",
-      "Pet Foods",
-      "Organic Harvest",
-    ];
-
-    return categoryList.map((cat) => ({
-      name: cat,
-      count: counts[cat] || 0,
-    }));
-  }, []);
-
-  // Compute brand item counts
-  const brandCounts = useMemo<BrandCount[]>(() => {
-    const counts: Record<string, number> = {};
-    mockProducts.forEach((p) => {
-      counts[p.brand] = (counts[p.brand] || 0) + 1;
-    });
-
-    return Object.entries(counts).map(([name, count]) => ({
-      name,
-      count,
-    }));
-  }, []);
-
-  // Filter and sort products
-  const filteredProducts = useMemo(() => {
-    return mockProducts.filter((product) => {
-      // Category filter
-      if (filters.category !== "All" && product.category !== filters.category) {
-        return false;
+  // Fetch products from SQLite-backed GET /api/products
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      setIsLoading(true);
+      const params = new URLSearchParams();
+      if (filters.searchTerm.trim()) {
+        params.set("q", filters.searchTerm.trim());
       }
-
-      // Search term
-      if (filters.searchTerm.trim() !== "") {
-        const query = filters.searchTerm.toLowerCase();
-        const matchesName = product.name.toLowerCase().includes(query);
-        const matchesBrand = product.brand.toLowerCase().includes(query);
-        const matchesCategory = product.category.toLowerCase().includes(query);
-        if (!matchesName && !matchesBrand && !matchesCategory) {
-          return false;
-        }
+      if (filters.category && filters.category !== "All") {
+        params.set("category", filters.category);
       }
-
-      // Price range
-      if (
-        product.price < filters.priceRange[0] ||
-        product.price > filters.priceRange[1]
-      ) {
-        return false;
+      if (filters.brands.length > 0) {
+        params.set("brands", filters.brands.join(","));
       }
-
-      // Brands
-      if (
-        filters.brands.length > 0 &&
-        !filters.brands.includes(product.brand)
-      ) {
-        return false;
+      if (filters.priceRange[0] > 0) {
+        params.set("minPrice", String(filters.priceRange[0]));
       }
-
-      // Rating
-      if (filters.minRating !== null && product.rating < filters.minRating) {
-        return false;
+      if (filters.priceRange[1] < 100) {
+        params.set("maxPrice", String(filters.priceRange[1]));
       }
-
-      // In Stock
-      if (filters.inStockOnly && product.inStock === false) {
-        return false;
+      if (filters.minRating !== null) {
+        params.set("minRating", String(filters.minRating));
       }
-
-      // On Sale
-      if (filters.onSaleOnly && !product.discount) {
-        return false;
+      if (filters.inStockOnly) {
+        params.set("inStockOnly", "true");
       }
+      if (filters.onSaleOnly) {
+        params.set("onSaleOnly", "true");
+      }
+      params.set("sort", sortBy);
+      params.set("page", String(currentPage));
+      params.set("limit", String(itemsPerPage));
 
-      return true;
-    });
-  }, [filters]);
+      fetch(`/api/products?${params.toString()}`, {
+        signal: controller.signal,
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (Array.isArray(data.items)) {
+            setPaginatedProducts(data.items);
+          }
+          if (data.pagination) {
+            setTotalItems(data.pagination.totalItems ?? 0);
+            setTotalPages(data.pagination.totalPages ?? 0);
+          }
+          if (data.facets) {
+            if (Array.isArray(data.facets.categories)) {
+              setCategoryCounts(data.facets.categories);
+            }
+            if (Array.isArray(data.facets.brands)) {
+              setBrandCounts(data.facets.brands);
+            }
+          }
+        })
+        .catch(() => {})
+        .finally(() => setIsLoading(false));
+    }, 150);
 
-  const sortedProducts = useMemo(() => {
-    const list = [...filteredProducts];
-    switch (sortBy) {
-      case "price-low":
-        return list.sort((a, b) => a.price - b.price);
-      case "price-high":
-        return list.sort((a, b) => b.price - a.price);
-      case "rating":
-        return list.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
-      case "discount":
-        return list.sort((a, b) => {
-          const discA = a.discount ? parseInt(a.discount.replace(/[^0-9]/g, "")) : 0;
-          const discB = b.discount ? parseInt(b.discount.replace(/[^0-9]/g, "")) : 0;
-          return discB - discA;
-        });
-      case "newest":
-        return list.reverse();
-      case "featured":
-      default:
-        return list;
-    }
-  }, [filteredProducts, sortBy]);
-
-  // Pagination slice
-  const totalPages = Math.ceil(sortedProducts.length / itemsPerPage);
-  const paginatedProducts = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
-    return sortedProducts.slice(start, start + itemsPerPage);
-  }, [sortedProducts, currentPage, itemsPerPage]);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [filters, sortBy, currentPage, itemsPerPage]);
 
   const handleResetFilters = () => {
     setFilters({
@@ -552,13 +506,28 @@ function ProductsCatalogContent() {
             )}
 
             {/* Product Grid / List Content */}
-            {paginatedProducts.length > 0 ? (
+            {isLoading && paginatedProducts.length === 0 ? (
               <div
                 className={
                   viewMode === "grid"
                     ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
                     : "space-y-4"
                 }
+              >
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="h-80 rounded-2xl bg-white border border-gray-100 animate-pulse"
+                  />
+                ))}
+              </div>
+            ) : paginatedProducts.length > 0 ? (
+              <div
+                className={`${
+                  viewMode === "grid"
+                    ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+                    : "space-y-4"
+                } ${isLoading ? "opacity-60 transition-opacity" : ""}`}
               >
                 {paginatedProducts.map((product) => (
                   <ProductCard
@@ -605,7 +574,7 @@ function ProductsCatalogContent() {
                     setCurrentPage(page);
                     window.scrollTo({ top: 300, behavior: "smooth" });
                   }}
-                  totalItems={sortedProducts.length}
+                  totalItems={totalItems}
                   itemsPerPage={itemsPerPage}
                   onItemsPerPageChange={(count) => {
                     setItemsPerPage(count);
@@ -808,6 +777,22 @@ function ProductsCatalogContent() {
   );
 }
 
+function ProductsCatalogWrapper() {
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get("category") || "All";
+  const initialSearch = searchParams.get("q") || "";
+  const initialOnSale = searchParams.get("onSale") === "true";
+
+  return (
+    <ProductsCatalogContent
+      key={searchParams.toString()}
+      initialCategory={initialCategory}
+      initialSearch={initialSearch}
+      initialOnSale={initialOnSale}
+    />
+  );
+}
+
 export default function ProductsPage() {
   return (
     <CartProvider>
@@ -818,7 +803,7 @@ export default function ProductsPage() {
           </div>
         }
       >
-        <ProductsCatalogContent />
+        <ProductsCatalogWrapper />
       </Suspense>
     </CartProvider>
   );
