@@ -11,7 +11,7 @@
 - `scripts/`: Helper scripts including `generate-test-report.mjs` (builds `public/test-report.html` from Vitest JSON output).
 - `data/`: Local runtime SQLite database (`farmart.db`) and raw test JSON (`test-results.json`) — both gitignored.
 - `public/`: Static assets plus generated documentation pages (`mermaid.html` ER diagram and `test-report.html` test report).
-- `../.agents/skills/onboard-seed-data/`: Workspace onboarding & SQLite seed skill (`SKILL.md`, `scripts/seed.mjs`, `references/seed-schema.md`).
+- `.agents/skills/onboard-seed-data/`: Repository onboarding & SQLite seed skill (`SKILL.md`, `scripts/seed.mjs`, `references/seed-schema.md`).
 
 ## Build, Test, and Development Commands
 - **Prerequisites**: Requires **Node.js >= 22.5** for built-in `node:sqlite`.
@@ -24,7 +24,7 @@
 - `npm run storybook` / `npm run build-storybook`: Runs or builds Storybook component docs.
 - **Database Onboarding & Seeding** (run from repository root):
   - `node .agents/skills/onboard-seed-data/scripts/seed.mjs`: Idempotent SQLite initialization & seed.
-  - `node .agents/skills/onboard-seed-data/scripts/seed.mjs --reset`: Wipes and re-seeds `farmart/data/farmart.db`.
+  - `node .agents/skills/onboard-seed-data/scripts/seed.mjs --reset`: Wipes and re-seeds `data/farmart.db`.
   - `node .agents/skills/onboard-seed-data/scripts/seed.mjs --verify-only`: Verifies table row counts.
 
 ## Backend API, SQLite Database & Docs Synchronization
@@ -36,7 +36,7 @@
   - Auth & Newsletter: `POST /api/auth/register` (salted `scrypt` password hashing), `POST /api/newsletter/subscribe`
 - **Keep Specs & Diagrams in Sync**:
   - When adding or modifying API endpoints or payloads, update `src/lib/openapi.ts` (served at `/docs` and `/api/docs`).
-  - When modifying SQLite tables, columns, or seed data in `src/lib/db.ts`, update `public/mermaid.html` (ER diagram) and `../.agents/skills/onboard-seed-data/references/seed-schema.md`.
+  - When modifying SQLite tables, columns, or seed data in `src/lib/db.ts`, update `public/mermaid.html` (ER diagram) and `.agents/skills/onboard-seed-data/references/seed-schema.md`.
 - **TypeScript Config Note**: `tsconfig.json` maps `vitest/config` to `./node_modules/vitest/dist/config.d.ts` to work around a circular self-export in `vitest@4` under `moduleResolution: "bundler"`. Keep `import type` for type-only imports in `src/lib/db.ts`, `src/data/products.ts`, and API routes so Node.js native type-stripping (`scripts/seed.mjs`) stays compatible.
 
 ## Coding Style & Naming Conventions
