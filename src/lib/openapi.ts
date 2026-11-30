@@ -23,11 +23,15 @@ export const openApiSpec = {
     },
     {
       name: "Storefront",
-      description: "Homepage banners, categories, featured brands, and daily deals (`/`) ",
+      description: "Homepage banners, categories, featured brands, and daily deals (`/`)",
+    },
+    {
+      name: "Search",
+      description: "Dedicated product search with relevance ranking and autocomplete suggestions (`Header` search bar and `/products`)",
     },
     {
       name: "Products",
-      description: "Product catalog search, filtering, sorting, details, bundles, and related items (`/products`, `/products/[id]`)",
+      description: "Product catalog browsing, filtering, sorting, details, bundles, and related items (`/products`, `/products/[id]`)",
     },
     {
       name: "Reviews",
@@ -243,6 +247,152 @@ export const openApiSpec = {
       },
     },
 
+    // --- Search (Header Search Bar & /products) ---
+    "/api/search": {
+      get: {
+        tags: ["Search"],
+        summary: "Search products with relevance ranking, filters, sorting, and facets",
+        description:
+          "Dedicated search endpoint querying SQLite across product `name`, `brand`, `category`, and `description`. Supports relevance ranking (name > brand > category > description) plus all catalog filters and pagination.",
+        operationId: "searchProducts",
+        parameters: [
+          {
+            name: "q",
+            in: "query",
+            description: "Search keyword matching product name, brand, category, or description",
+            schema: { type: "string" },
+            example: "salmon",
+          },
+          {
+            name: "category",
+            in: "query",
+            description: "Optional department category filter (`All` or omit for all categories)",
+            schema: { type: "string" },
+            example: "Frozen Seafoods",
+          },
+          {
+            name: "brands",
+            in: "query",
+            description: "Comma-separated brand names to filter by",
+            schema: { type: "string" },
+            example: "Ocean Delight,MartFury",
+          },
+          {
+            name: "minPrice",
+            in: "query",
+            description: "Minimum unit price (inclusive)",
+            schema: { type: "number", minimum: 0 },
+          },
+          {
+            name: "maxPrice",
+            in: "query",
+            description: "Maximum unit price (inclusive)",
+            schema: { type: "number", minimum: 0 },
+          },
+          {
+            name: "minRating",
+            in: "query",
+            description: "Minimum star rating (1–5)",
+            schema: { type: "number", minimum: 1, maximum: 5 },
+          },
+          {
+            name: "inStockOnly",
+            in: "query",
+            description: "When true, return only in-stock products",
+            schema: { type: "boolean", default: false },
+          },
+          {
+            name: "onSaleOnly",
+            in: "query",
+            description: "When true, return only discounted products",
+            schema: { type: "boolean", default: false },
+          },
+          {
+            name: "sort",
+            in: "query",
+            description: "Sort order (defaults to `relevance`)",
+            schema: {
+              type: "string",
+              enum: [
+                "relevance",
+                "featured",
+                "price-low",
+                "price-high",
+                "rating",
+                "discount",
+                "newest",
+              ],
+              default: "relevance",
+            },
+          },
+          {
+            name: "page",
+            in: "query",
+            description: "1-based page number",
+            schema: { type: "integer", minimum: 1, default: 1 },
+          },
+          {
+            name: "limit",
+            in: "query",
+            description: "Items per page",
+            schema: { type: "integer", minimum: 1, maximum: 60, default: 12 },
+          },
+        ],
+        responses: {
+          "200": {
+            description: "Search results with applied filters, pagination, and facets",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/SearchResponse" },
+              },
+            },
+          },
+        },
+      },
+    },
+    "/api/search/suggestions": {
+      get: {
+        tags: ["Search"],
+        summary: "Get instant autocomplete search suggestions",
+        description:
+          "Returns lightweight matching products, categories, and brands for live typeahead in the `Header` search bar.",
+        operationId: "getSearchSuggestions",
+        parameters: [
+          {
+            name: "q",
+            in: "query",
+            required: true,
+            description: "Partial search query typed by the user",
+            schema: { type: "string" },
+            example: "org",
+          },
+          {
+            name: "category",
+            in: "query",
+            description: "Optional category selected in the `Header` dropdown",
+            schema: { type: "string" },
+            example: "Fruits & Vegetables",
+          },
+          {
+            name: "limit",
+            in: "query",
+            description: "Maximum number of product suggestions (1–20)",
+            schema: { type: "integer", minimum: 1, maximum: 20, default: 6 },
+          },
+        ],
+        responses: {
+          "200": {
+            description: "Matching product, category, and brand suggestions",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/SearchSuggestionsResponse" },
+              },
+            },
+          },
+        },
+      },
+    },
+
     // --- Products (/products & /products/[id]) ---
     "/api/products": {
       get: {
@@ -255,7 +405,7 @@ export const openApiSpec = {
           {
             name: "q",
             in: "query",
-            description: "Search keyword matching product name, brand, or category",
+            description: "Search keyword matching product name, brand, category, or description",
             schema: { type: "string" },
             example: "salmon",
           },
@@ -840,8 +990,8 @@ export const openApiSpec = {
                 required: ["email", "password", "confirmPassword"],
                 properties: {
                   email: { type: "string", format: "email", example: "member@example.com" },
-                  password: { type: "string", format: "password", minLength: 8, example: "StrongPass123!" },
-                  confirmPassword: { type: "string", format: "password", minLength: 8, example: "StrongPass123!" },
+                  password: { type: "string", format: "password", minLength: 6, example: "StrongPass123!" },
+                  confirmPassword: { type: "string", format: "password", minLength: 6, example: "StrongPass123!" },
                 },
               },
             },
@@ -921,6 +1071,33 @@ export const openApiSpec = {
           },
           "401": {
             description: "Invalid credentials",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/ErrorResponse" },
+              },
+            },
+          },
+        },
+      },
+    },
+    "/api/auth/me": {
+      get: {
+        tags: ["Auth & Users"],
+        summary: "Get current authenticated member profile",
+        description: "Powers the 'My Account' menu in `Header`.",
+        operationId: "getCurrentMember",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": {
+            description: "Authenticated member profile",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/UserProfile" },
+              },
+            },
+          },
+          "401": {
+            description: "Missing or invalid bearer token",
             content: {
               "application/json": {
                 schema: { $ref: "#/components/schemas/ErrorResponse" },
@@ -1155,12 +1332,75 @@ export const openApiSpec = {
           },
         },
       },
+      SearchResponse: {
+        allOf: [
+          { $ref: "#/components/schemas/PaginatedProductsResponse" },
+          {
+            type: "object",
+            required: ["query", "appliedFilters"],
+            properties: {
+              query: { type: "string", example: "salmon" },
+              appliedFilters: {
+                type: "object",
+                properties: {
+                  category: { type: "string", example: "All" },
+                  brands: {
+                    type: "array",
+                    items: { type: "string" },
+                    example: [],
+                  },
+                  minPrice: { type: "number", nullable: true, example: null },
+                  maxPrice: { type: "number", nullable: true, example: null },
+                  minRating: { type: "number", nullable: true, example: null },
+                  inStockOnly: { type: "boolean", example: false },
+                  onSaleOnly: { type: "boolean", example: false },
+                  sort: { type: "string", example: "relevance" },
+                },
+              },
+            },
+          },
+        ],
+      },
+      SearchSuggestionProduct: {
+        type: "object",
+        required: ["id", "name", "brand", "category", "price", "image"],
+        properties: {
+          id: { type: "string", example: "prod-3" },
+          name: { type: "string", example: "Wild Caught Alaskan Salmon Fillets" },
+          brand: { type: "string", example: "Ocean Delight" },
+          category: { type: "string", example: "Frozen Seafoods" },
+          price: { type: "number", format: "float", example: 15.8 },
+          image: { type: "string", format: "uri" },
+        },
+      },
+      SearchSuggestionsResponse: {
+        type: "object",
+        required: ["query", "products", "categories", "brands"],
+        properties: {
+          query: { type: "string", example: "sal" },
+          products: {
+            type: "array",
+            items: { $ref: "#/components/schemas/SearchSuggestionProduct" },
+          },
+          categories: {
+            type: "array",
+            items: { type: "string" },
+            example: ["Frozen Seafoods"],
+          },
+          brands: {
+            type: "array",
+            items: { type: "string" },
+            example: ["Ocean Delight"],
+          },
+        },
+      },
       Category: {
         type: "object",
         required: ["id", "name", "itemsCount"],
         properties: {
           id: { type: "string", example: "fruits" },
           name: { type: "string", example: "Fruits & Vegetables" },
+          displayName: { type: "string", example: "Fruits &\nVegetables" },
           itemsCount: { type: "integer", example: 124 },
           description: {
             type: "string",
@@ -1191,7 +1431,7 @@ export const openApiSpec = {
           id: { type: "string", example: "brand-1" },
           tag: { type: "string", example: "FOOD POUCH" },
           title: { type: "string", example: "New Snacks Release" },
-          bgColor: { type: "string", example: "#e8e4f8" },
+          bgColor: { type: "string", example: "bg-[#e8e4f8]" },
           image: { type: "string", format: "uri" },
         },
       },
@@ -1205,6 +1445,7 @@ export const openApiSpec = {
             example: "New arrivals with delicious organic fruits, juice, milk... whatever the season.",
           },
           buttonText: { type: "string", example: "Shop Now" },
+          bgGradient: { type: "string", example: "from-[#eef3f7] via-[#e8eff5] to-[#f4f7f9]" },
           tag: { type: "string", example: "Active Summer" },
           imageUrl: { type: "string", format: "uri" },
           href: { type: "string", example: "/products" },

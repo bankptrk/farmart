@@ -19,6 +19,8 @@ describe("OpenAPI Specification Unit Tests", () => {
       "/api/brands",
       "/api/brands/offers",
       "/api/deals/top-savers",
+      "/api/search",
+      "/api/search/suggestions",
       "/api/products",
       "/api/products/best-sellers",
       "/api/products/just-landing",

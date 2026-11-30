@@ -61,7 +61,7 @@ schema and expected row counts.
    ```bash
    npm run test:report
    ```
-   Confirm all tests pass (`31/31`) and `public/test-report.html` is updated.
+   Confirm all tests pass (`34/34`) and `public/test-report.html` is updated.
 
 ## Step 3: Start Development Server
 

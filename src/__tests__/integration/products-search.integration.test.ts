@@ -4,6 +4,8 @@ import { resetDbForTesting } from "@/lib/db";
 import { GET as getProducts } from "@/app/api/products/route";
 import { GET as getBestSellers } from "@/app/api/products/best-sellers/route";
 import { GET as getJustLanding } from "@/app/api/products/just-landing/route";
+import { GET as searchProducts } from "@/app/api/search/route";
+import { GET as getSearchSuggestions } from "@/app/api/search/suggestions/route";
 import type { Product } from "@/types/product";
 
 function makeReq(pathWithQuery: string) {
@@ -188,6 +190,52 @@ describe("Products & Search API Integration Tests", () => {
       ).json();
       expect(filteredData.items).toHaveLength(1);
       expect(filteredData.items[0].category).toBe("Coffees and Teas");
+    });
+  });
+
+  describe("GET /api/search & GET /api/search/suggestions", () => {
+    it("GET /api/search returns relevance-ranked results with query, appliedFilters, pagination, and facets", async () => {
+      const res = await searchProducts(
+        makeReq("/api/search?q=salmon&inStockOnly=true")
+      );
+      expect(res.status).toBe(200);
+
+      const data = await res.json();
+      expect(data.query).toBe("salmon");
+      expect(data.appliedFilters).toMatchObject({
+        category: "All",
+        inStockOnly: true,
+        sort: "relevance",
+      });
+      expect(data.pagination.totalItems).toBe(2);
+      expect(data.items.map((p: Product) => p.id)).toEqual(
+        expect.arrayContaining(["prod-3", "prod-12"])
+      );
+      expect(data.facets.categories.length).toBeGreaterThan(0);
+    });
+
+    it("GET /api/search/suggestions returns matching products, categories, and brands", async () => {
+      const res = await getSearchSuggestions(
+        makeReq("/api/search/suggestions?q=organic&limit=4")
+      );
+      expect(res.status).toBe(200);
+
+      const data = await res.json();
+      expect(data.query).toBe("organic");
+      expect(data.products.length).toBeGreaterThan(0);
+      expect(data.products.length).toBeLessThanOrEqual(4);
+      expect(data.brands).toContain("Organic Valley");
+    });
+
+    it("GET /api/search/suggestions returns empty arrays when query is blank", async () => {
+      const res = await getSearchSuggestions(makeReq("/api/search/suggestions"));
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({
+        query: "",
+        products: [],
+        categories: [],
+        brands: [],
+      });
     });
   });
 });

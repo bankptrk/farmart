@@ -32,7 +32,8 @@
 - **Implemented API Endpoints**:
   - System & Docs: `GET /api/hello`, `GET /api/docs`
   - Storefront (`/`): `GET /api/storefront/banners`, `GET /api/categories`, `GET /api/brands`, `GET /api/brands/offers`, `GET /api/deals/top-savers`
-  - Products & Search (`/`, `/products`): `GET /api/products` (search, category/brand/price/rating/stock/sale filters, sorting, pagination, facets), `GET /api/products/best-sellers`, `GET /api/products/just-landing`
+  - Search (`Header`, `/products`): `GET /api/search` (relevance-ranked search, filters, sorting, pagination, facets), `GET /api/search/suggestions` (autocomplete suggestions)
+  - Products (`/`, `/products`): `GET /api/products` (search, category/brand/price/rating/stock/sale filters, sorting, pagination, facets), `GET /api/products/best-sellers`, `GET /api/products/just-landing`
   - Auth & Newsletter: `POST /api/auth/register` (salted `scrypt` password hashing), `POST /api/newsletter/subscribe`
 - **Keep Specs & Diagrams in Sync**:
   - When adding or modifying API endpoints or payloads, update `src/lib/openapi.ts` (served at `/docs` and `/api/docs`).
