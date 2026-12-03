@@ -32,7 +32,6 @@ export async function GET(request: NextRequest) {
 
   const likePattern = `%${q.toLowerCase()}%`;
   const conditions = [
-    "in_catalog = 1",
     "(LOWER(name) LIKE ? OR LOWER(brand) LIKE ? OR LOWER(category) LIKE ? OR LOWER(COALESCE(description, '')) LIKE ?)",
   ];
   const params: Array<string | number> = [
@@ -76,7 +75,7 @@ export async function GET(request: NextRequest) {
   const brandRows = db
     .prepare(
       `SELECT DISTINCT brand FROM products
-       WHERE in_catalog = 1 AND LOWER(brand) LIKE ?
+       WHERE LOWER(brand) LIKE ?
        ORDER BY brand ASC
        LIMIT 5`
     )

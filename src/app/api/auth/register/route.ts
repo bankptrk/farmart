@@ -1,9 +1,10 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
+import { hashPassword, validateRegistrationInput } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
-  let body: { email?: string; password?: string; confirmPassword?: string };
+  let body: { email?: unknown; password?: unknown; confirmPassword?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -13,37 +14,15 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const email = (body.email ?? "").trim().toLowerCase();
-  const password = body.password ?? "";
-  const confirmPassword = body.confirmPassword ?? "";
-
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  const validated = validateRegistrationInput(body);
+  if (!validated.ok) {
     return NextResponse.json(
-      { error: "INVALID_EMAIL", message: "Please provide a valid email address." },
+      { error: validated.error, message: validated.message },
       { status: 400 }
     );
   }
 
-  if (password.length < 6) {
-    return NextResponse.json(
-      {
-        error: "WEAK_PASSWORD",
-        message: "Password must be at least 6 characters long.",
-      },
-      { status: 400 }
-    );
-  }
-
-  if (password !== confirmPassword) {
-    return NextResponse.json(
-      {
-        error: "PASSWORD_MISMATCH",
-        message: "Passwords do not match.",
-      },
-      { status: 400 }
-    );
-  }
-
+  const { email, password } = validated;
   const db = getDb();
   const existing = db
     .prepare("SELECT id FROM users WHERE email = ? LIMIT 1")
@@ -59,9 +38,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const salt = crypto.randomBytes(16).toString("hex");
-  const derivedKey = crypto.scryptSync(password, salt, 64).toString("hex");
-  const passwordHash = `${salt}:${derivedKey}`;
+  const passwordHash = hashPassword(password);
   const id = `usr-${crypto.randomUUID().slice(0, 8)}`;
   const voucherCode = "WELCOME15";
   const createdAt = new Date().toISOString();

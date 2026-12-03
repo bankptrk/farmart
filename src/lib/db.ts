@@ -58,9 +58,43 @@ export function mapProductRow(row: ProductRow): Product {
   };
 }
 
+export interface ProductReviewRow {
+  id: string;
+  product_id: string;
+  user_id: string | null;
+  author_name: string;
+  rating: number;
+  comment: string;
+  verified: number;
+  created_at: string;
+}
+
+export interface ProductReview {
+  id: string;
+  productId: string;
+  authorName: string;
+  rating: number;
+  comment: string;
+  verified: boolean;
+  createdAt: string;
+}
+
+export function mapReviewRow(row: ProductReviewRow): ProductReview {
+  return {
+    id: row.id,
+    productId: row.product_id,
+    authorName: row.author_name,
+    rating: row.rating,
+    comment: row.comment,
+    verified: Boolean(row.verified),
+    createdAt: row.created_at,
+  };
+}
+
 function initSchema(db: DatabaseSync) {
   db.exec(`
     PRAGMA journal_mode = WAL;
+    PRAGMA foreign_keys = ON;
 
     CREATE TABLE IF NOT EXISTS hero_slides (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -148,10 +182,52 @@ function initSchema(db: DatabaseSync) {
       created_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS product_reviews (
+      id TEXT PRIMARY KEY,
+      product_id TEXT NOT NULL,
+      user_id TEXT,
+      author_name TEXT NOT NULL,
+      rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
+      comment TEXT NOT NULL,
+      verified INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL,
+      FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS cart_items (
+      owner_key TEXT NOT NULL,
+      product_id TEXT NOT NULL,
+      quantity INTEGER NOT NULL CHECK (quantity >= 1),
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (owner_key, product_id),
+      FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS wishlist_items (
+      owner_key TEXT NOT NULL,
+      product_id TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (owner_key, product_id),
+      FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS recently_viewed (
+      owner_key TEXT NOT NULL,
+      product_id TEXT NOT NULL,
+      viewed_at TEXT NOT NULL,
+      PRIMARY KEY (owner_key, product_id),
+      FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+    );
+
     CREATE INDEX IF NOT EXISTS idx_products_category ON products(category);
     CREATE INDEX IF NOT EXISTS idx_products_brand ON products(brand);
     CREATE INDEX IF NOT EXISTS idx_products_price ON products(price);
     CREATE INDEX IF NOT EXISTS idx_products_name ON products(name);
+    CREATE INDEX IF NOT EXISTS idx_product_reviews_product_id ON product_reviews(product_id);
+    CREATE INDEX IF NOT EXISTS idx_cart_items_owner ON cart_items(owner_key);
+    CREATE INDEX IF NOT EXISTS idx_wishlist_items_owner ON wishlist_items(owner_key);
+    CREATE INDEX IF NOT EXISTS idx_recently_viewed_owner_time ON recently_viewed(owner_key, viewed_at DESC);
   `);
 }
 
@@ -469,7 +545,7 @@ function seedDatabase(db: DatabaseSync) {
         p.soldCount ?? null,
         p.totalStock ?? null,
         p.badge ?? null,
-        0,
+        1,
         item.featured ? 0 : 1,
         item.featured ? 1 : 0,
         0,
@@ -603,7 +679,7 @@ function seedDatabase(db: DatabaseSync) {
         null,
         null,
         null,
-        0,
+        1,
         0,
         0,
         item.featured ? 0 : 1,
@@ -718,7 +794,7 @@ function seedDatabase(db: DatabaseSync) {
         null,
         null,
         null,
-        0,
+        1,
         0,
         0,
         0,
@@ -735,6 +811,78 @@ function seedDatabase(db: DatabaseSync) {
     db.prepare(
       "INSERT INTO deal_campaigns (id, expires_at) VALUES (?, ?)"
     ).run("top-saver-today", expiresAt);
+
+    // 7. Initial verified customer reviews
+    const insertReview = db.prepare(`
+      INSERT INTO product_reviews (id, product_id, user_id, author_name, rating, comment, verified, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    const seedReviews = [
+      [
+        "rev-101",
+        "prod-1",
+        null,
+        "Eleanor Vance",
+        5,
+        "Incredible freshness! Arrived still chilled in an eco insulated pouch. The aroma and flavor are 100x better than generic supermarket produce.",
+        1,
+        "2026-11-28T09:15:00.000Z",
+      ],
+      [
+        "rev-102",
+        "prod-1",
+        null,
+        "Marcus Lindqvist",
+        5,
+        "Always reordering this every week. Super juicy, organic, and perfect for smoothies or daily healthy snacking for our kids.",
+        1,
+        "2026-11-24T14:30:00.000Z",
+      ],
+      [
+        "rev-103",
+        "prod-1",
+        null,
+        "Sarah Chen",
+        4,
+        "Top tier quality and excellent packaging. Arrived within 90 minutes from placing the order online.",
+        1,
+        "2026-11-18T11:00:00.000Z",
+      ],
+      [
+        "rev-104",
+        "prod-3",
+        null,
+        "Daniel Carter",
+        5,
+        "Wild-caught Alaskan salmon fillets were super fresh and vacuum-sealed cold. Pan-seared beautifully.",
+        1,
+        "2026-11-26T18:20:00.000Z",
+      ],
+      [
+        "rev-105",
+        "top-saver-featured",
+        null,
+        "Hannah Brooks",
+        5,
+        "Great value 6-pack for baking and breakfast bowls. Naturally sweet without any added sugar.",
+        1,
+        "2026-11-27T08:45:00.000Z",
+      ],
+      [
+        "rev-106",
+        "bestseller-featured",
+        null,
+        "Kenji Takahashi",
+        5,
+        "Crisp, lightly roasted seaweed snacks that stay crunchy. Our whole family loves them.",
+        1,
+        "2026-11-25T16:10:00.000Z",
+      ],
+    ] as const;
+
+    for (const rev of seedReviews) {
+      insertReview.run(...rev);
+    }
 
     db.exec("COMMIT");
   } catch (err) {

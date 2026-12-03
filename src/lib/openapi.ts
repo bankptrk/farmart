@@ -266,16 +266,14 @@ export const openApiSpec = {
           {
             name: "category",
             in: "query",
-            description: "Optional department category filter (`All` or omit for all categories)",
+            description: "Optional department category filter (e.g. `Frozen Seafoods`, `Pet Foods`; omit or `All` for all categories)",
             schema: { type: "string" },
-            example: "Frozen Seafoods",
           },
           {
             name: "brands",
             in: "query",
-            description: "Comma-separated brand names to filter by",
+            description: "Optional comma-separated brand names to filter by (e.g. `Ocean Delight,MartFury`)",
             schema: { type: "string" },
-            example: "Ocean Delight,MartFury",
           },
           {
             name: "minPrice",
@@ -369,9 +367,8 @@ export const openApiSpec = {
           {
             name: "category",
             in: "query",
-            description: "Optional category selected in the `Header` dropdown",
+            description: "Optional category selected in the `Header` dropdown (e.g. `Fruits & Vegetables`)",
             schema: { type: "string" },
-            example: "Fruits & Vegetables",
           },
           {
             name: "limit",
@@ -412,16 +409,14 @@ export const openApiSpec = {
           {
             name: "category",
             in: "query",
-            description: "Department category name (omit or `All` for all categories)",
+            description: "Department category name (e.g. `Fruits & Vegetables`; omit or `All` for all categories)",
             schema: { type: "string" },
-            example: "Fruits & Vegetables",
           },
           {
             name: "brands",
             in: "query",
-            description: "Comma-separated brand names to filter by",
+            description: "Optional comma-separated brand names to filter by (e.g. `Farmart,Green Harvest`)",
             schema: { type: "string" },
-            example: "Farmart,Green Harvest",
           },
           {
             name: "minPrice",
@@ -644,6 +639,14 @@ export const openApiSpec = {
               },
             },
           },
+          "404": {
+            description: "Product not found",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/ErrorResponse" },
+              },
+            },
+          },
         },
       },
     },
@@ -718,6 +721,14 @@ export const openApiSpec = {
               },
             },
           },
+          "404": {
+            description: "Product not found",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/ErrorResponse" },
+              },
+            },
+          },
         },
       },
       post: {
@@ -753,6 +764,14 @@ export const openApiSpec = {
           },
           "400": {
             description: "Invalid rating or review payload",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/ErrorResponse" },
+              },
+            },
+          },
+          "404": {
+            description: "Product not found",
             content: {
               "application/json": {
                 schema: { $ref: "#/components/schemas/ErrorResponse" },
@@ -868,6 +887,14 @@ export const openApiSpec = {
               },
             },
           },
+          "400": {
+            description: "Invalid quantity or JSON payload",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/ErrorResponse" },
+              },
+            },
+          },
           "404": {
             description: "Item not found in cart",
             content: {
@@ -967,6 +994,14 @@ export const openApiSpec = {
                     wishlistCount: { type: "integer", example: 1 },
                   },
                 },
+              },
+            },
+          },
+          "404": {
+            description: "Product not found",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/ErrorResponse" },
               },
             },
           },
@@ -1155,6 +1190,22 @@ export const openApiSpec = {
           "204": {
             description: "View recorded",
           },
+          "400": {
+            description: "Invalid productId or JSON payload",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/ErrorResponse" },
+              },
+            },
+          },
+          "404": {
+            description: "Product not found",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/ErrorResponse" },
+              },
+            },
+          },
         },
       },
     },
@@ -1284,6 +1335,14 @@ export const openApiSpec = {
                   shelfLife: { type: "string", example: "5 – 7 days refrigerated" },
                   deliveryWindow: { type: "string", example: "Same-Day 2hr Delivery" },
                 },
+              },
+              relatedProducts: {
+                type: "array",
+                items: { $ref: "#/components/schemas/Product" },
+              },
+              bundleItem: {
+                nullable: true,
+                allOf: [{ $ref: "#/components/schemas/Product" }],
               },
             },
           },
@@ -1489,6 +1548,10 @@ export const openApiSpec = {
             minLength: 5,
             example: "Super juicy, organic, and arrived chilled within 90 minutes.",
           },
+          authorName: {
+            type: "string",
+            example: "Eleanor Vance",
+          },
         },
       },
       ProductReviewsResponse: {
@@ -1510,6 +1573,16 @@ export const openApiSpec = {
           items: {
             type: "array",
             items: { $ref: "#/components/schemas/Review" },
+          },
+          pagination: {
+            type: "object",
+            required: ["page", "limit", "totalItems", "totalPages"],
+            properties: {
+              page: { type: "integer", example: 1 },
+              limit: { type: "integer", example: 10 },
+              totalItems: { type: "integer", example: 3 },
+              totalPages: { type: "integer", example: 1 },
+            },
           },
         },
       },

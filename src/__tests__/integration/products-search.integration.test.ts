@@ -6,6 +6,7 @@ import { GET as getBestSellers } from "@/app/api/products/best-sellers/route";
 import { GET as getJustLanding } from "@/app/api/products/just-landing/route";
 import { GET as searchProducts } from "@/app/api/search/route";
 import { GET as getSearchSuggestions } from "@/app/api/search/suggestions/route";
+import { GET as getProductById } from "@/app/api/products/[id]/route";
 import type { Product } from "@/types/product";
 
 function makeReq(pathWithQuery: string) {
@@ -33,10 +34,10 @@ describe("Products & Search API Integration Tests", () => {
       expect(data.pagination).toEqual({
         page: 1,
         limit: 12,
-        totalItems: 24,
-        totalPages: 2,
+        totalItems: 41,
+        totalPages: 4,
       });
-      expect(data.facets.categories[0]).toEqual({ name: "All", count: 24 });
+      expect(data.facets.categories[0]).toEqual({ name: "All", count: 41 });
       expect(data.facets.brands.length).toBeGreaterThan(0);
     });
 
@@ -131,7 +132,7 @@ describe("Products & Search API Integration Tests", () => {
       const newestRes = await (
         await getProducts(makeReq("/api/products?sort=newest&limit=5"))
       ).json();
-      expect(newestRes.items[0].id).toBe("prod-24");
+      expect(newestRes.items[0].id).toBe("jl-7");
     });
 
     it("handles custom pagination and empty search results gracefully", async () => {
@@ -142,8 +143,8 @@ describe("Products & Search API Integration Tests", () => {
       expect(page2.pagination).toEqual({
         page: 2,
         limit: 5,
-        totalItems: 24,
-        totalPages: 5,
+        totalItems: 41,
+        totalPages: 9,
       });
 
       const empty = await (
@@ -225,6 +226,33 @@ describe("Products & Search API Integration Tests", () => {
       expect(data.products.length).toBeGreaterThan(0);
       expect(data.products.length).toBeLessThanOrEqual(4);
       expect(data.brands).toContain("Organic Valley");
+    });
+
+    it("GET /api/search finds homepage Best Seller items such as Seaweed and Caramel Ice Cream", async () => {
+      const seaweedData = await (
+        await searchProducts(makeReq("/api/search?q=seaweed"))
+      ).json();
+      expect(seaweedData.items.some((p: Product) => p.id === "bestseller-featured")).toBe(true);
+
+      const suggestData = await (
+        await getSearchSuggestions(makeReq("/api/search/suggestions?q=caramel"))
+      ).json();
+      expect(suggestData.products.some((p: Product) => p.id === "bs-4")).toBe(true);
+    });
+
+    it("GET /api/products/[id] returns homepage and catalog products and 404 for unknown id", async () => {
+      const res = await getProductById(makeReq("/api/products/bs-4"), {
+        params: Promise.resolve({ id: "bs-4" }),
+      });
+      expect(res.status).toBe(200);
+      const data = await res.json();
+      expect(data.name).toBe("Gourmet Creamy Salted Caramel Ice Cream");
+      expect(Array.isArray(data.relatedProducts)).toBe(true);
+
+      const notFound = await getProductById(makeReq("/api/products/missing-id"), {
+        params: Promise.resolve({ id: "missing-id" }),
+      });
+      expect(notFound.status).toBe(404);
     });
 
     it("GET /api/search/suggestions returns empty arrays when query is blank", async () => {

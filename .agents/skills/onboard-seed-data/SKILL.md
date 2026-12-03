@@ -55,13 +55,13 @@ schema and expected row counts.
    node .agents/skills/onboard-seed-data/scripts/seed.mjs --verify-only
    ```
    Expected baseline counts: `hero_slides: 2`, `promo_banners: 1`,
-   `categories: 8`, `brand_offers: 4`, `products (total): 41` (`catalog: 24`,
+   `categories: 8`, `brand_offers: 4`, `products (total): 41` (`catalog: 41`,
    `top_saver: 4`, `best_seller: 6`, `just_landing: 7`), `deal_campaigns: 1`.
-2. Run the backend unit & integration test suite and refresh the HTML report:
+2. Run the backend unit & integration test suite and refresh the test report data:
    ```bash
    npm run test:report
    ```
-   Confirm all tests pass (`34/34`) and `public/test-report.html` is updated.
+   Confirm all tests pass (`36/36`) and `src/data/testReport.json` is updated.
 
 ## Step 3: Start Development Server
 
@@ -74,5 +74,5 @@ Once running, direct the user to:
 - Storefront: `http://localhost:3000/`
 - Search & Catalog: `http://localhost:3000/products`
 - Swagger API Docs: `http://localhost:3000/docs` (raw JSON at `/api/docs`)
-- Database ER Diagram: `http://localhost:3000/mermaid.html`
-- Backend Test Report: `http://localhost:3000/test-report.html`
+- Database ER Diagram: `http://localhost:3000/mermaid`
+- Backend Test Report: `http://localhost:3000/test-report`

@@ -1,0 +1,125 @@
+erDiagram
+    categories ||--o{ products : "categorizes (name)"
+    deal_campaigns ||--o{ products : "features top_saver deals"
+    users |o--o| newsletter_subscribers : "may subscribe (email)"
+    products ||--o{ product_reviews : "receives reviews"
+    users |o--o{ product_reviews : "authors (optional)"
+    products ||--o{ cart_items : "added to carts"
+    products ||--o{ wishlist_items : "saved in wishlists"
+    products ||--o{ recently_viewed : "viewed by shoppers"
+
+    categories {
+        TEXT id PK
+        TEXT name UK
+        TEXT display_name
+        INTEGER items_count
+        TEXT description
+        INTEGER sort_order
+    }
+
+    products {
+        TEXT id PK
+        TEXT name "INDEX"
+        TEXT brand "INDEX"
+        REAL price "INDEX"
+        REAL old_price
+        TEXT discount
+        TEXT image
+        REAL rating
+        INTEGER reviews
+        TEXT category FK "INDEX -> categories.name"
+        INTEGER in_stock
+        TEXT unit
+        TEXT description
+        INTEGER sold_count
+        INTEGER total_stock
+        TEXT badge
+        INTEGER in_catalog
+        INTEGER is_top_saver
+        INTEGER is_top_saver_featured
+        INTEGER is_best_seller
+        INTEGER is_best_seller_featured
+        INTEGER is_just_landing
+        INTEGER sort_order
+    }
+
+    hero_slides {
+        INTEGER id PK "AUTOINCREMENT"
+        TEXT title
+        TEXT description
+        TEXT button_text
+        TEXT bg_gradient
+        TEXT tag
+        TEXT image_url
+        TEXT href
+        INTEGER sort_order
+    }
+
+    promo_banners {
+        TEXT id PK
+        TEXT eyebrow
+        TEXT headline
+        TEXT subtitle
+        TEXT button_text
+        TEXT image_url
+        TEXT href
+    }
+
+    brand_offers {
+        TEXT id PK
+        TEXT tag
+        TEXT title
+        TEXT bg_color
+        TEXT image
+        INTEGER sort_order
+    }
+
+    deal_campaigns {
+        TEXT id PK
+        TEXT expires_at
+    }
+
+    users {
+        TEXT id PK
+        TEXT email UK
+        TEXT password_hash
+        TEXT voucher_code
+        TEXT created_at
+    }
+
+    newsletter_subscribers {
+        INTEGER id PK "AUTOINCREMENT"
+        TEXT email UK
+        TEXT coupon_code
+        TEXT created_at
+    }
+
+    product_reviews {
+        TEXT id PK
+        TEXT product_id FK "INDEX -> products.id"
+        TEXT user_id FK "nullable -> users.id"
+        TEXT author_name
+        INTEGER rating
+        TEXT comment
+        INTEGER verified
+        TEXT created_at
+    }
+
+    cart_items {
+        TEXT owner_key PK "INDEX (user id / session / guest)"
+        TEXT product_id PK,FK "-> products.id"
+        INTEGER quantity
+        TEXT updated_at
+    }
+
+    wishlist_items {
+        TEXT owner_key PK "INDEX (user id / session / guest)"
+        TEXT product_id PK,FK "-> products.id"
+        TEXT created_at
+    }
+
+    recently_viewed {
+        TEXT owner_key PK "INDEX (owner_key, viewed_at DESC)"
+        TEXT product_id PK,FK "-> products.id"
+        TEXT viewed_at
+    }

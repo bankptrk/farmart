@@ -1,6 +1,6 @@
 "use client";
 
-import React, { use, useState, useMemo } from "react";
+import React, { use, useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -54,23 +54,49 @@ const departmentPastelMap: Record<string, string> = {
 function ProductDetailContent({ productId }: { productId: string }) {
   const { addToCart, toggleWishlist, wishlist } = useCart();
 
-  // Find product by id, fallback to first product if not matched
-  const product: Product = useMemo(() => {
-    return (
-      mockProducts.find((p) => p.id === productId) || mockProducts[0]
-    );
-  }, [productId]);
+  const fallbackProduct = useMemo(
+    () => mockProducts.find((p) => p.id === productId) || mockProducts[0],
+    [productId]
+  );
+
+  const [product, setProduct] = useState<Product>(fallbackProduct);
+  const [apiRelated, setApiRelated] = useState<Product[] | null>(null);
+  const [apiBundle, setApiBundle] = useState<Product | null>(null);
 
   const isWishlisted = wishlist.includes(product.id);
   const isAvailable = product.inStock !== false;
 
   const [quantity, setQuantity] = useState(1);
-  const [selectedImage, setSelectedImage] = useState(product.image);
+  const [selectedImage, setSelectedImage] = useState(fallbackProduct.image);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [isReviewDialogOpen, setIsReviewDialogOpen] = useState(false);
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+
+  // Load real product (including homepage Top Saver / Best Seller / Just Landing items) from SQLite
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`/api/products/${encodeURIComponent(productId)}`, {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.id) {
+          setProduct(data);
+          setSelectedImage(data.image);
+          if (Array.isArray(data.relatedProducts)) {
+            setApiRelated(data.relatedProducts);
+          }
+          if (data.bundleItem) {
+            setApiBundle(data.bundleItem);
+          }
+        }
+      })
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, [productId]);
 
   // Additional gallery angles
   const galleryImages = useMemo(() => {
@@ -84,15 +110,17 @@ function ProductDetailContent({ productId }: { productId: string }) {
 
   // Related products from same category or brand
   const relatedProducts = useMemo(() => {
+    if (apiRelated) return apiRelated;
     return mockProducts
       .filter((p) => p.id !== product.id && (p.category === product.category || p.brand === product.brand))
       .slice(0, 4);
-  }, [product]);
+  }, [apiRelated, product]);
 
   // Frequently bought together bundle
   const bundleItem = useMemo(() => {
+    if (apiBundle) return apiBundle;
     return mockProducts.find((p) => p.id !== product.id && p.category !== product.category) || mockProducts[1];
-  }, [product]);
+  }, [apiBundle, product]);
 
   const [includeBundleItem, setIncludeBundleItem] = useState(true);
 

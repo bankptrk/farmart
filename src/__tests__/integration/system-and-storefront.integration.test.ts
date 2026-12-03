@@ -79,7 +79,7 @@ describe("System & Storefront API Integration Tests", () => {
       (sum: number, b: { count: number }) => sum + b.count,
       0
     );
-    expect(totalAcrossBrands).toBe(24);
+    expect(totalAcrossBrands).toBe(41);
   });
 
   it("GET /api/brands/offers returns 4 featured brand offer cards", async () => {

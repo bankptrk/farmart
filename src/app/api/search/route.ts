@@ -1,5 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapProductRow, type ProductRow } from "@/lib/db";
+import {
+  calculateTotalPages,
+  clampPagination,
+  parseBooleanParam,
+  parseBrandsParam,
+  parseNumberParam,
+} from "@/lib/query-utils";
 
 const CATEGORY_ORDER = [
   "All",
@@ -13,45 +20,29 @@ const CATEGORY_ORDER = [
   "Organic Harvest",
 ];
 
-function parseBoolean(value: string | null): boolean {
-  if (!value) return false;
-  return value === "true" || value === "1";
-}
-
-function parseNumber(value: string | null): number | null {
-  if (value === null || value.trim() === "") return null;
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
-}
-
 export async function GET(request: NextRequest) {
   const db = getDb();
   const { searchParams } = request.nextUrl;
 
   const q = (searchParams.get("q") ?? "").trim();
   const category = (searchParams.get("category") ?? "All").trim();
-  const brandsParam = (searchParams.get("brands") ?? "").trim();
-  const brands = brandsParam
-    ? brandsParam
-        .split(",")
-        .map((b) => b.trim())
-        .filter(Boolean)
-    : [];
+  const brands = parseBrandsParam(searchParams.get("brands"));
 
-  const minPrice = parseNumber(searchParams.get("minPrice"));
-  const maxPrice = parseNumber(searchParams.get("maxPrice"));
-  const minRating = parseNumber(searchParams.get("minRating"));
-  const inStockOnly = parseBoolean(searchParams.get("inStockOnly"));
-  const onSaleOnly = parseBoolean(searchParams.get("onSaleOnly"));
+  const minPrice = parseNumberParam(searchParams.get("minPrice"));
+  const maxPrice = parseNumberParam(searchParams.get("maxPrice"));
+  const minRating = parseNumberParam(searchParams.get("minRating"));
+  const inStockOnly = parseBooleanParam(searchParams.get("inStockOnly"));
+  const onSaleOnly = parseBooleanParam(searchParams.get("onSaleOnly"));
   const sort = (searchParams.get("sort") ?? "relevance").trim();
 
-  const page = Math.max(1, Math.floor(parseNumber(searchParams.get("page")) ?? 1));
-  const limit = Math.min(
-    60,
-    Math.max(1, Math.floor(parseNumber(searchParams.get("limit")) ?? 12))
+  const { page, limit, offset } = clampPagination(
+    searchParams.get("page"),
+    searchParams.get("limit"),
+    12,
+    60
   );
 
-  const conditions: string[] = ["in_catalog = 1"];
+  const conditions: string[] = ["1 = 1"];
   const params: Array<string | number> = [];
 
   if (
@@ -150,8 +141,7 @@ export async function GET(request: NextRequest) {
     .prepare(`SELECT COUNT(*) as total FROM products ${whereSql}`)
     .get(...params) as { total: number };
   const totalItems = totalRow.total;
-  const totalPages = totalItems === 0 ? 0 : Math.ceil(totalItems / limit);
-  const offset = (page - 1) * limit;
+  const totalPages = calculateTotalPages(totalItems, limit);
 
   const rows = db
     .prepare(
@@ -160,14 +150,13 @@ export async function GET(request: NextRequest) {
     .all(...params, ...orderParams, limit, offset) as unknown as ProductRow[];
 
   const totalCatalogRow = db
-    .prepare("SELECT COUNT(*) as total FROM products WHERE in_catalog = 1")
+    .prepare("SELECT COUNT(*) as total FROM products")
     .get() as { total: number };
 
   const catCountRows = db
     .prepare(
       `SELECT category as name, COUNT(*) as count
        FROM products
-       WHERE in_catalog = 1
        GROUP BY category`
     )
     .all() as Array<{ name: string; count: number }>;
@@ -188,7 +177,6 @@ export async function GET(request: NextRequest) {
     .prepare(
       `SELECT brand as name, COUNT(*) as count
        FROM products
-       WHERE in_catalog = 1
        GROUP BY brand
        ORDER BY count DESC, brand ASC`
     )

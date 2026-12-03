@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   Search,
@@ -16,8 +17,50 @@ import {
   Clock,
   Check,
   Sparkles,
+  X,
+  ArrowRight,
+  Loader2,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+
+interface SuggestedProduct {
+  id: string;
+  name: string;
+  brand: string;
+  category: string;
+  price: number;
+  image: string;
+}
+
+interface SearchSuggestionsData {
+  query: string;
+  products: SuggestedProduct[];
+  categories: string[];
+  brands: string[];
+}
+
+function HighlightMatch({ text, query }: { text: string; query: string }) {
+  const q = query.trim();
+  if (!q) return <>{text}</>;
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const parts = text.split(new RegExp(`(${escaped})`, "gi"));
+  return (
+    <>
+      {parts.map((part, idx) =>
+        part.toLowerCase() === q.toLowerCase() ? (
+          <mark
+            key={idx}
+            className="bg-amber-200/80 text-gray-950 rounded px-0.5 font-extrabold"
+          >
+            {part}
+          </mark>
+        ) : (
+          <React.Fragment key={idx}>{part}</React.Fragment>
+        )
+      )}
+    </>
+  );
+}
 
 const defaultCategories = [
   "All Categories",
@@ -39,6 +82,13 @@ export default function Header() {
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
   const [isShopCategoryOpen, setIsShopCategoryOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [suggestions, setSuggestions] = useState<SearchSuggestionsData | null>(
+    null
+  );
+  const [isSuggestOpen, setIsSuggestOpen] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const searchBoxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -57,17 +107,98 @@ export default function Header() {
     return () => controller.abort();
   }, []);
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  // Close search popup on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        searchBoxRef.current &&
+        !searchBoxRef.current.contains(event.target as Node)
+      ) {
+        setIsSuggestOpen(false);
+        setIsCategoryDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Live partial-search autocomplete suggestions via GET /api/search/suggestions
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      setIsSearching(true);
+      const params = new URLSearchParams({ q: trimmed, limit: "6" });
+      if (selectedCategory !== "All Categories") {
+        params.set("category", selectedCategory);
+      }
+
+      fetch(`/api/search/suggestions?${params.toString()}`, {
+        signal: controller.signal,
+      })
+        .then((res) => res.json())
+        .then((data: SearchSuggestionsData) => {
+          setSuggestions(data);
+          setActiveIndex(-1);
+        })
+        .catch(() => {})
+        .finally(() => setIsSearching(false));
+    }, 150);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [searchQuery, selectedCategory]);
+
+  const navigateToSearch = (queryValue: string, categoryValue = selectedCategory) => {
     const params = new URLSearchParams();
-    if (searchQuery.trim()) {
-      params.set("q", searchQuery.trim());
+    if (queryValue.trim()) {
+      params.set("q", queryValue.trim());
     }
-    if (selectedCategory !== "All Categories") {
-      params.set("category", selectedCategory);
+    if (categoryValue !== "All Categories") {
+      params.set("category", categoryValue);
     }
+    setIsSuggestOpen(false);
     const queryString = params.toString();
     router.push(queryString ? `/products?${queryString}` : "/products");
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const productList = suggestions?.products ?? [];
+    if (isSuggestOpen && activeIndex >= 0 && productList[activeIndex]) {
+      setIsSuggestOpen(false);
+      router.push(`/products/${productList[activeIndex].id}`);
+      return;
+    }
+    navigateToSearch(searchQuery);
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    const productList = suggestions?.products ?? [];
+    if (!isSuggestOpen || productList.length === 0) {
+      if (e.key === "Escape") {
+        setIsSuggestOpen(false);
+      }
+      return;
+    }
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % productList.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((prev) =>
+        prev <= 0 ? productList.length - 1 : prev - 1
+      );
+    } else if (e.key === "Escape") {
+      setIsSuggestOpen(false);
+      setActiveIndex(-1);
+    }
   };
 
   return (
@@ -96,8 +227,11 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Search Bar with Categories */}
-        <div className="hidden md:flex flex-1 max-w-2xl mx-2 relative">
+        {/* Search Bar with Categories & Partial Search Autocomplete Popup */}
+        <div
+          ref={searchBoxRef}
+          className="hidden md:flex flex-1 max-w-2xl mx-2 relative"
+        >
           <form
             onSubmit={handleSearchSubmit}
             className="flex items-center w-full border-2 border-gray-100 rounded-lg bg-gray-50/70 focus-within:border-amber-400 focus-within:bg-white transition-all overflow-visible shadow-sm"
@@ -106,7 +240,10 @@ export default function Header() {
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setIsCategoryDropdownOpen(!isCategoryDropdownOpen)}
+                onClick={() => {
+                  setIsCategoryDropdownOpen(!isCategoryDropdownOpen);
+                  setIsSuggestOpen(false);
+                }}
                 className="flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-gray-700 hover:text-gray-900 shrink-0 uppercase tracking-wide border-r border-gray-200 cursor-pointer"
               >
                 <span>{selectedCategory}</span>
@@ -139,10 +276,45 @@ export default function Header() {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => {
+                if (searchQuery.trim()) setIsSuggestOpen(true);
+              }}
+              onChange={(e) => {
+                const next = e.target.value;
+                setSearchQuery(next);
+                if (next.trim()) {
+                  setIsSuggestOpen(true);
+                } else {
+                  setIsSuggestOpen(false);
+                  setSuggestions(null);
+                  setActiveIndex(-1);
+                }
+              }}
+              onKeyDown={handleSearchKeyDown}
               placeholder="I'm shopping for..."
+              role="combobox"
+              aria-autocomplete="list"
+              aria-controls="header-search-suggestions"
+              aria-expanded={isSuggestOpen && Boolean(searchQuery.trim())}
               className="flex-1 bg-transparent px-4 py-2 text-sm text-gray-800 placeholder-gray-400 outline-none"
             />
+
+            {/* Clear Search Button */}
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setSuggestions(null);
+                  setIsSuggestOpen(false);
+                  setActiveIndex(-1);
+                }}
+                className="p-1.5 text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
+                aria-label="Clear search"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
 
             {/* Search Icon Button */}
             <button
@@ -150,9 +322,134 @@ export default function Header() {
               className="px-4 py-2 text-gray-600 hover:text-amber-600 transition-colors cursor-pointer"
               aria-label="Search"
             >
-              <Search className="w-4 h-4 text-gray-500" />
+              {isSearching ? (
+                <Loader2 className="w-4 h-4 text-amber-500 animate-spin" />
+              ) : (
+                <Search className="w-4 h-4 text-gray-500" />
+              )}
             </button>
           </form>
+
+          {/* Partial Search Autocomplete Popup */}
+          {isSuggestOpen && searchQuery.trim().length > 0 && (
+            <div
+              id="header-search-suggestions"
+              className="absolute left-0 right-0 top-full mt-2 bg-white border border-gray-200 rounded-xl shadow-2xl z-50 overflow-hidden"
+            >
+              {/* Quick Keyword / Category / Brand Suggestions */}
+              {suggestions &&
+                (suggestions.categories.length > 0 ||
+                  suggestions.brands.length > 0) && (
+                  <div className="px-4 py-2.5 bg-gray-50/80 border-b border-gray-100 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mr-1">
+                      Suggestions:
+                    </span>
+                    {suggestions.categories.map((cat) => (
+                      <button
+                        key={`cat-${cat}`}
+                        type="button"
+                        onClick={() => {
+                          setSelectedCategory(cat);
+                          navigateToSearch("", cat);
+                        }}
+                        className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 transition-colors cursor-pointer"
+                      >
+                        <HighlightMatch text={cat} query={searchQuery} />
+                      </button>
+                    ))}
+                    {suggestions.brands.map((brand) => (
+                      <button
+                        key={`brand-${brand}`}
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery(brand);
+                          navigateToSearch(brand);
+                        }}
+                        className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 transition-colors cursor-pointer"
+                      >
+                        Brand: <HighlightMatch text={brand} query={searchQuery} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+              {/* Matching Products List */}
+              {isSearching && !suggestions ? (
+                <div className="px-4 py-6 text-center text-xs text-gray-400 flex items-center justify-center gap-2">
+                  <Loader2 className="w-4 h-4 animate-spin text-amber-500" />
+                  <span>Searching for &quot;{searchQuery.trim()}&quot;...</span>
+                </div>
+              ) : suggestions && suggestions.products.length > 0 ? (
+                <ul className="divide-y divide-gray-50 max-h-80 overflow-y-auto">
+                  {suggestions.products.map((item, idx) => {
+                    const isActive = idx === activeIndex;
+                    return (
+                      <li key={item.id}>
+                        <Link
+                          href={`/products/${item.id}`}
+                          onClick={() => setIsSuggestOpen(false)}
+                          onMouseEnter={() => setActiveIndex(idx)}
+                          className={`flex items-center gap-3 px-4 py-2.5 transition-colors ${
+                            isActive ? "bg-amber-50/90" : "hover:bg-gray-50"
+                          }`}
+                        >
+                          <div className="relative w-10 h-10 rounded-lg bg-gray-50 border border-gray-100 shrink-0 overflow-hidden">
+                            <Image
+                              src={item.image}
+                              alt={item.name}
+                              fill
+                              sizes="40px"
+                              className="object-contain p-1"
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-xs font-bold text-gray-900 truncate">
+                              <HighlightMatch
+                                text={item.name}
+                                query={searchQuery}
+                              />
+                            </p>
+                            <p className="text-[11px] text-gray-500 truncate">
+                              <HighlightMatch
+                                text={item.brand}
+                                query={searchQuery}
+                              />{" "}
+                              • {item.category}
+                            </p>
+                          </div>
+                          <span className="text-xs font-black font-mono text-amber-600 shrink-0">
+                            ${item.price.toFixed(2)}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <div className="px-4 py-6 text-center text-xs text-gray-500">
+                  No products matching{" "}
+                  <span className="font-bold text-gray-800">
+                    &quot;{searchQuery.trim()}&quot;
+                  </span>
+                  {selectedCategory !== "All Categories" && (
+                    <span> in {selectedCategory}</span>
+                  )}
+                </div>
+              )}
+
+              {/* Footer: View all matching results */}
+              <button
+                type="button"
+                onClick={() => navigateToSearch(searchQuery)}
+                className="w-full px-4 py-2.5 bg-gray-50 hover:bg-amber-50 border-t border-gray-100 text-xs font-bold text-gray-700 hover:text-amber-800 flex items-center justify-between transition-colors cursor-pointer"
+              >
+                <span>
+                  View all search results for &quot;{searchQuery.trim()}&quot;
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Right Info & Actions */}

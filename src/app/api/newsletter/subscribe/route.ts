@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
+import { isValidEmail, normalizeEmail } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
-  let body: { email?: string };
+  let body: { email?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -12,8 +13,8 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const email = (body.email ?? "").trim().toLowerCase();
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  const email = normalizeEmail(body.email);
+  if (!isValidEmail(email)) {
     return NextResponse.json(
       { error: "INVALID_EMAIL", message: "Please provide a valid email address." },
       { status: 400 }

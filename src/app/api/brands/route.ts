@@ -13,7 +13,6 @@ export async function GET() {
     .prepare(
       `SELECT brand, COUNT(*) as count
        FROM products
-       WHERE in_catalog = 1
        GROUP BY brand
        ORDER BY count DESC, brand ASC`
     )

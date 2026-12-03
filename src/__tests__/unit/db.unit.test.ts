@@ -1,5 +1,12 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { getDb, mapProductRow, resetDbForTesting, type ProductRow } from "@/lib/db";
+import {
+  getDb,
+  mapProductRow,
+  mapReviewRow,
+  resetDbForTesting,
+  type ProductReviewRow,
+  type ProductRow,
+} from "@/lib/db";
 
 describe("Database Layer Unit Tests", () => {
   beforeEach(() => {
@@ -99,8 +106,33 @@ describe("Database Layer Unit Tests", () => {
     });
   });
 
+  describe("mapReviewRow()", () => {
+    it("maps database review columns to API Review shape", () => {
+      const row: ProductReviewRow = {
+        id: "rev-101",
+        product_id: "prod-1",
+        user_id: "usr-001",
+        author_name: "Eleanor Vance",
+        rating: 5,
+        comment: "Incredible freshness!",
+        verified: 1,
+        created_at: "2026-11-28T09:15:00.000Z",
+      };
+
+      expect(mapReviewRow(row)).toEqual({
+        id: "rev-101",
+        productId: "prod-1",
+        authorName: "Eleanor Vance",
+        rating: 5,
+        comment: "Incredible freshness!",
+        verified: true,
+        createdAt: "2026-11-28T09:15:00.000Z",
+      });
+    });
+  });
+
   describe("getDb() schema initialization & seeding", () => {
-    it("creates all 8 tables and product query indexes", () => {
+    it("creates all 12 tables and query indexes", () => {
       const db = getDb();
 
       const tables = db
@@ -112,13 +144,17 @@ describe("Database Layer Unit Tests", () => {
 
       expect(tables).toEqual([
         "brand_offers",
+        "cart_items",
         "categories",
         "deal_campaigns",
         "hero_slides",
         "newsletter_subscribers",
+        "product_reviews",
         "products",
         "promo_banners",
+        "recently_viewed",
         "users",
+        "wishlist_items",
       ]);
 
       const indexes = db
@@ -129,10 +165,14 @@ describe("Database Layer Unit Tests", () => {
         .map((r) => String(r.name));
 
       expect(indexes).toEqual([
+        "idx_cart_items_owner",
+        "idx_product_reviews_product_id",
         "idx_products_brand",
         "idx_products_category",
         "idx_products_name",
         "idx_products_price",
+        "idx_recently_viewed_owner_time",
+        "idx_wishlist_items_owner",
       ]);
     });
 
@@ -149,8 +189,9 @@ describe("Database Layer Unit Tests", () => {
       expect(countOf("SELECT COUNT(*) as c FROM categories")).toBe(8);
       expect(countOf("SELECT COUNT(*) as c FROM brand_offers")).toBe(4);
       expect(countOf("SELECT COUNT(*) as c FROM products")).toBe(41);
-      expect(countOf("SELECT COUNT(*) as c FROM products WHERE in_catalog = 1")).toBe(24);
+      expect(countOf("SELECT COUNT(*) as c FROM products WHERE in_catalog = 1")).toBe(41);
       expect(countOf("SELECT COUNT(*) as c FROM deal_campaigns")).toBe(1);
+      expect(countOf("SELECT COUNT(*) as c FROM product_reviews")).toBe(6);
     });
   });
 });

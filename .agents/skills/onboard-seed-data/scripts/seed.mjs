@@ -65,8 +65,12 @@ function printCounts(db) {
     ["products (best_seller)", "SELECT COUNT(*) as c FROM products WHERE is_best_seller = 1 OR is_best_seller_featured = 1"],
     ["products (just_landing)", "SELECT COUNT(*) as c FROM products WHERE is_just_landing = 1"],
     ["deal_campaigns", "SELECT COUNT(*) as c FROM deal_campaigns"],
+    ["product_reviews", "SELECT COUNT(*) as c FROM product_reviews"],
     ["users", "SELECT COUNT(*) as c FROM users"],
     ["newsletter_subscribers", "SELECT COUNT(*) as c FROM newsletter_subscribers"],
+    ["cart_items", "SELECT COUNT(*) as c FROM cart_items"],
+    ["wishlist_items", "SELECT COUNT(*) as c FROM wishlist_items"],
+    ["recently_viewed", "SELECT COUNT(*) as c FROM recently_viewed"],
   ];
 
   console.log(`\nApp Directory  : ${appDir}`);

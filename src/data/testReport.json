@@ -1,0 +1,1070 @@
+{
+  "generatedAt": "2026-12-02T02:50:13.837Z",
+  "overallSuccess": true,
+  "totalTests": 85,
+  "passedTests": 85,
+  "failedTests": 0,
+  "passRate": "100.0",
+  "unitTestsCount": 39,
+  "integrationTestsCount": 46,
+  "totalDurationMs": 590,
+  "suites": [
+    {
+      "name": "src/__tests__/integration/auth-and-newsletter.integration.test.ts",
+      "type": "integration",
+      "status": "passed",
+      "durationMs": 244,
+      "passed": 10,
+      "failed": 0,
+      "total": 10,
+      "assertions": [
+        {
+          "title": "creates user in SQLite with salted scrypt password hash and returns WELCOME15 voucher",
+          "fullName": "Auth & Newsletter API Integration Tests POST /api/auth/register creates user in SQLite with salted scrypt password hash and returns WELCOME15 voucher",
+          "ancestorTitles": [
+            "Auth & Newsletter API Integration Tests",
+            "POST /api/auth/register"
+          ],
+          "status": "passed",
+          "duration": 49.96,
+          "failureMessages": []
+        },
+        {
+          "title": "returns 409 EMAIL_EXISTS on duplicate registration",
+          "fullName": "Auth & Newsletter API Integration Tests POST /api/auth/register returns 409 EMAIL_EXISTS on duplicate registration",
+          "ancestorTitles": [
+            "Auth & Newsletter API Integration Tests",
+            "POST /api/auth/register"
+          ],
+          "status": "passed",
+          "duration": 34.28,
+          "failureMessages": []
+        },
+        {
+          "title": "validates email format, password length, password match, and JSON syntax",
+          "fullName": "Auth & Newsletter API Integration Tests POST /api/auth/register validates email format, password length, password match, and JSON syntax",
+          "ancestorTitles": [
+            "Auth & Newsletter API Integration Tests",
+            "POST /api/auth/register"
+          ],
+          "status": "passed",
+          "duration": 1.11,
+          "failureMessages": []
+        },
+        {
+          "title": "persists subscriber in SQLite and returns NEWSLETTER10 coupon",
+          "fullName": "Auth & Newsletter API Integration Tests POST /api/newsletter/subscribe persists subscriber in SQLite and returns NEWSLETTER10 coupon",
+          "ancestorTitles": [
+            "Auth & Newsletter API Integration Tests",
+            "POST /api/newsletter/subscribe"
+          ],
+          "status": "passed",
+          "duration": 1.39,
+          "failureMessages": []
+        },
+        {
+          "title": "handles repeated subscription idempotently without duplicate rows",
+          "fullName": "Auth & Newsletter API Integration Tests POST /api/newsletter/subscribe handles repeated subscription idempotently without duplicate rows",
+          "ancestorTitles": [
+            "Auth & Newsletter API Integration Tests",
+            "POST /api/newsletter/subscribe"
+          ],
+          "status": "passed",
+          "duration": 1.44,
+          "failureMessages": []
+        },
+        {
+          "title": "rejects invalid email and invalid JSON with 400",
+          "fullName": "Auth & Newsletter API Integration Tests POST /api/newsletter/subscribe rejects invalid email and invalid JSON with 400",
+          "ancestorTitles": [
+            "Auth & Newsletter API Integration Tests",
+            "POST /api/newsletter/subscribe"
+          ],
+          "status": "passed",
+          "duration": 0.35,
+          "failureMessages": []
+        },
+        {
+          "title": "authenticates a registered member, issues a JWT, and resolves GET /api/auth/me",
+          "fullName": "Auth & Newsletter API Integration Tests POST /api/auth/login & GET /api/auth/me authenticates a registered member, issues a JWT, and resolves GET /api/auth/me",
+          "ancestorTitles": [
+            "Auth & Newsletter API Integration Tests",
+            "POST /api/auth/login & GET /api/auth/me"
+          ],
+          "status": "passed",
+          "duration": 77.26,
+          "failureMessages": []
+        },
+        {
+          "title": "returns 401 on wrong password, unknown email, or missing/invalid bearer token",
+          "fullName": "Auth & Newsletter API Integration Tests POST /api/auth/login & GET /api/auth/me returns 401 on wrong password, unknown email, or missing/invalid bearer token",
+          "ancestorTitles": [
+            "Auth & Newsletter API Integration Tests",
+            "POST /api/auth/login & GET /api/auth/me"
+          ],
+          "status": "passed",
+          "duration": 64.26,
+          "failureMessages": []
+        },
+        {
+          "title": "records product views (204) and returns them ordered most recent first without duplicates",
+          "fullName": "Auth & Newsletter API Integration Tests GET & POST /api/users/me/recently-viewed records product views (204) and returns them ordered most recent first without duplicates",
+          "ancestorTitles": [
+            "Auth & Newsletter API Integration Tests",
+            "GET & POST /api/users/me/recently-viewed"
+          ],
+          "status": "passed",
+          "duration": 12.74,
+          "failureMessages": []
+        },
+        {
+          "title": "returns 400 for missing productId and 404 for unknown product",
+          "fullName": "Auth & Newsletter API Integration Tests GET & POST /api/users/me/recently-viewed returns 400 for missing productId and 404 for unknown product",
+          "ancestorTitles": [
+            "Auth & Newsletter API Integration Tests",
+            "GET & POST /api/users/me/recently-viewed"
+          ],
+          "status": "passed",
+          "duration": 0.92,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/__tests__/integration/cart-and-wishlist.integration.test.ts",
+      "type": "integration",
+      "status": "passed",
+      "durationMs": 20,
+      "passed": 5,
+      "failed": 0,
+      "total": 5,
+      "assertions": [
+        {
+          "title": "supports full cart lifecycle: empty -> add bundle -> increment -> patch -> remove -> clear",
+          "fullName": "Cart & Wishlist API Integration Tests Cart endpoints (/api/cart, /api/cart/items, /api/cart/items/[productId]) supports full cart lifecycle: empty -> add bundle -> increment -> patch -> remove -> clear",
+          "ancestorTitles": [
+            "Cart & Wishlist API Integration Tests",
+            "Cart endpoints (/api/cart, /api/cart/items, /api/cart/items/[productId])"
+          ],
+          "status": "passed",
+          "duration": 14.75,
+          "failureMessages": []
+        },
+        {
+          "title": "isolates carts across different x-session-id shoppers",
+          "fullName": "Cart & Wishlist API Integration Tests Cart endpoints (/api/cart, /api/cart/items, /api/cart/items/[productId]) isolates carts across different x-session-id shoppers",
+          "ancestorTitles": [
+            "Cart & Wishlist API Integration Tests",
+            "Cart endpoints (/api/cart, /api/cart/items, /api/cart/items/[productId])"
+          ],
+          "status": "passed",
+          "duration": 1.41,
+          "failureMessages": []
+        },
+        {
+          "title": "validates cart requests and returns 400 / 404 appropriately",
+          "fullName": "Cart & Wishlist API Integration Tests Cart endpoints (/api/cart, /api/cart/items, /api/cart/items/[productId]) validates cart requests and returns 400 / 404 appropriately",
+          "ancestorTitles": [
+            "Cart & Wishlist API Integration Tests",
+            "Cart endpoints (/api/cart, /api/cart/items, /api/cart/items/[productId])"
+          ],
+          "status": "passed",
+          "duration": 1.53,
+          "failureMessages": []
+        },
+        {
+          "title": "toggles products in and out of the wishlist and returns full product summaries",
+          "fullName": "Cart & Wishlist API Integration Tests Wishlist endpoints (/api/wishlist, /api/wishlist/[productId]/toggle) toggles products in and out of the wishlist and returns full product summaries",
+          "ancestorTitles": [
+            "Cart & Wishlist API Integration Tests",
+            "Wishlist endpoints (/api/wishlist, /api/wishlist/[productId]/toggle)"
+          ],
+          "status": "passed",
+          "duration": 1.67,
+          "failureMessages": []
+        },
+        {
+          "title": "returns 404 when toggling an unknown product",
+          "fullName": "Cart & Wishlist API Integration Tests Wishlist endpoints (/api/wishlist, /api/wishlist/[productId]/toggle) returns 404 when toggling an unknown product",
+          "ancestorTitles": [
+            "Cart & Wishlist API Integration Tests",
+            "Wishlist endpoints (/api/wishlist, /api/wishlist/[productId]/toggle)"
+          ],
+          "status": "passed",
+          "duration": 0.72,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/__tests__/integration/products-detail-and-reviews.integration.test.ts",
+      "type": "integration",
+      "status": "passed",
+      "durationMs": 108,
+      "passed": 8,
+      "failed": 0,
+      "total": 8,
+      "assertions": [
+        {
+          "title": "returns galleryImages, highlights, nutritionPer100g, specifications, relatedProducts, and bundleItem",
+          "fullName": "Product Detail, Related, Bundle & Reviews API Integration Tests GET /api/products/[id] (Full ProductDetail payload) returns galleryImages, highlights, nutritionPer100g, specifications, relatedProducts, and bundleItem",
+          "ancestorTitles": [
+            "Product Detail, Related, Bundle & Reviews API Integration Tests",
+            "GET /api/products/[id] (Full ProductDetail payload)"
+          ],
+          "status": "passed",
+          "duration": 7.48,
+          "failureMessages": []
+        },
+        {
+          "title": "returns related products excluding self and respects limit",
+          "fullName": "Product Detail, Related, Bundle & Reviews API Integration Tests GET /api/products/[id]/related returns related products excluding self and respects limit",
+          "ancestorTitles": [
+            "Product Detail, Related, Bundle & Reviews API Integration Tests",
+            "GET /api/products/[id]/related"
+          ],
+          "status": "passed",
+          "duration": 1.96,
+          "failureMessages": []
+        },
+        {
+          "title": "returns 404 when product does not exist",
+          "fullName": "Product Detail, Related, Bundle & Reviews API Integration Tests GET /api/products/[id]/related returns 404 when product does not exist",
+          "ancestorTitles": [
+            "Product Detail, Related, Bundle & Reviews API Integration Tests",
+            "GET /api/products/[id]/related"
+          ],
+          "status": "passed",
+          "duration": 2.64,
+          "failureMessages": []
+        },
+        {
+          "title": "returns primaryProduct, companionProduct from another category, and exact comboPrice",
+          "fullName": "Product Detail, Related, Bundle & Reviews API Integration Tests GET /api/products/[id]/bundle returns primaryProduct, companionProduct from another category, and exact comboPrice",
+          "ancestorTitles": [
+            "Product Detail, Related, Bundle & Reviews API Integration Tests",
+            "GET /api/products/[id]/bundle"
+          ],
+          "status": "passed",
+          "duration": 1.28,
+          "failureMessages": []
+        },
+        {
+          "title": "returns 404 when product does not exist",
+          "fullName": "Product Detail, Related, Bundle & Reviews API Integration Tests GET /api/products/[id]/bundle returns 404 when product does not exist",
+          "ancestorTitles": [
+            "Product Detail, Related, Bundle & Reviews API Integration Tests",
+            "GET /api/products/[id]/bundle"
+          ],
+          "status": "passed",
+          "duration": 0.87,
+          "failureMessages": []
+        },
+        {
+          "title": "lists seeded reviews with aggregate rating, distribution, and pagination",
+          "fullName": "Product Detail, Related, Bundle & Reviews API Integration Tests GET & POST /api/products/[id]/reviews lists seeded reviews with aggregate rating, distribution, and pagination",
+          "ancestorTitles": [
+            "Product Detail, Related, Bundle & Reviews API Integration Tests",
+            "GET & POST /api/products/[id]/reviews"
+          ],
+          "status": "passed",
+          "duration": 3.86,
+          "failureMessages": []
+        },
+        {
+          "title": "submits a new review (guest and authenticated), persists to SQLite, and updates product aggregates",
+          "fullName": "Product Detail, Related, Bundle & Reviews API Integration Tests GET & POST /api/products/[id]/reviews submits a new review (guest and authenticated), persists to SQLite, and updates product aggregates",
+          "ancestorTitles": [
+            "Product Detail, Related, Bundle & Reviews API Integration Tests",
+            "GET & POST /api/products/[id]/reviews"
+          ],
+          "status": "passed",
+          "duration": 86.91,
+          "failureMessages": []
+        },
+        {
+          "title": "validates review payload and returns 400/404 for bad input or unknown product",
+          "fullName": "Product Detail, Related, Bundle & Reviews API Integration Tests GET & POST /api/products/[id]/reviews validates review payload and returns 400/404 for bad input or unknown product",
+          "ancestorTitles": [
+            "Product Detail, Related, Bundle & Reviews API Integration Tests",
+            "GET & POST /api/products/[id]/reviews"
+          ],
+          "status": "passed",
+          "duration": 2.62,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/__tests__/integration/products-search.integration.test.ts",
+      "type": "integration",
+      "status": "passed",
+      "durationMs": 37,
+      "passed": 16,
+      "failed": 0,
+      "total": 16,
+      "assertions": [
+        {
+          "title": "returns paginated catalog products with facets by default",
+          "fullName": "Products & Search API Integration Tests GET /api/products (Search, Filter, Sort, Pagination, Facets) returns paginated catalog products with facets by default",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
+          ],
+          "status": "passed",
+          "duration": 6.76,
+          "failureMessages": []
+        },
+        {
+          "title": "searches across product name, brand, category, and description",
+          "fullName": "Products & Search API Integration Tests GET /api/products (Search, Filter, Sort, Pagination, Facets) searches across product name, brand, category, and description",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
+          ],
+          "status": "passed",
+          "duration": 1.87,
+          "failureMessages": []
+        },
+        {
+          "title": "filters by category case-insensitively",
+          "fullName": "Products & Search API Integration Tests GET /api/products (Search, Filter, Sort, Pagination, Facets) filters by category case-insensitively",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
+          ],
+          "status": "passed",
+          "duration": 2.78,
+          "failureMessages": []
+        },
+        {
+          "title": "filters by multiple brands, price range, and minimum rating",
+          "fullName": "Products & Search API Integration Tests GET /api/products (Search, Filter, Sort, Pagination, Facets) filters by multiple brands, price range, and minimum rating",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
+          ],
+          "status": "passed",
+          "duration": 3.9,
+          "failureMessages": []
+        },
+        {
+          "title": "filters out-of-stock products when inStockOnly=true",
+          "fullName": "Products & Search API Integration Tests GET /api/products (Search, Filter, Sort, Pagination, Facets) filters out-of-stock products when inStockOnly=true",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
+          ],
+          "status": "passed",
+          "duration": 2.45,
+          "failureMessages": []
+        },
+        {
+          "title": "filters discounted products when onSaleOnly=true",
+          "fullName": "Products & Search API Integration Tests GET /api/products (Search, Filter, Sort, Pagination, Facets) filters discounted products when onSaleOnly=true",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
+          ],
+          "status": "passed",
+          "duration": 2.77,
+          "failureMessages": []
+        },
+        {
+          "title": "sorts by price-low, price-high, rating, discount, and newest",
+          "fullName": "Products & Search API Integration Tests GET /api/products (Search, Filter, Sort, Pagination, Facets) sorts by price-low, price-high, rating, discount, and newest",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
+          ],
+          "status": "passed",
+          "duration": 2.4,
+          "failureMessages": []
+        },
+        {
+          "title": "handles custom pagination and empty search results gracefully",
+          "fullName": "Products & Search API Integration Tests GET /api/products (Search, Filter, Sort, Pagination, Facets) handles custom pagination and empty search results gracefully",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
+          ],
+          "status": "passed",
+          "duration": 1.67,
+          "failureMessages": []
+        },
+        {
+          "title": "returns featured best seller and up to 5 items",
+          "fullName": "Products & Search API Integration Tests GET /api/products/best-sellers returns featured best seller and up to 5 items",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/products/best-sellers"
+          ],
+          "status": "passed",
+          "duration": 0.97,
+          "failureMessages": []
+        },
+        {
+          "title": "filters by category and normalizes '&' vs 'and'",
+          "fullName": "Products & Search API Integration Tests GET /api/products/best-sellers filters by category and normalizes '&' vs 'and'",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/products/best-sellers"
+          ],
+          "status": "passed",
+          "duration": 0.96,
+          "failureMessages": []
+        },
+        {
+          "title": "returns up to 7 newly landed products and supports category + limit",
+          "fullName": "Products & Search API Integration Tests GET /api/products/just-landing returns up to 7 newly landed products and supports category + limit",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/products/just-landing"
+          ],
+          "status": "passed",
+          "duration": 1.01,
+          "failureMessages": []
+        },
+        {
+          "title": "GET /api/search returns relevance-ranked results with query, appliedFilters, pagination, and facets",
+          "fullName": "Products & Search API Integration Tests GET /api/search & GET /api/search/suggestions GET /api/search returns relevance-ranked results with query, appliedFilters, pagination, and facets",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/search & GET /api/search/suggestions"
+          ],
+          "status": "passed",
+          "duration": 2.23,
+          "failureMessages": []
+        },
+        {
+          "title": "GET /api/search/suggestions returns matching products, categories, and brands",
+          "fullName": "Products & Search API Integration Tests GET /api/search & GET /api/search/suggestions GET /api/search/suggestions returns matching products, categories, and brands",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/search & GET /api/search/suggestions"
+          ],
+          "status": "passed",
+          "duration": 2.13,
+          "failureMessages": []
+        },
+        {
+          "title": "GET /api/search finds homepage Best Seller items such as Seaweed and Caramel Ice Cream",
+          "fullName": "Products & Search API Integration Tests GET /api/search & GET /api/search/suggestions GET /api/search finds homepage Best Seller items such as Seaweed and Caramel Ice Cream",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/search & GET /api/search/suggestions"
+          ],
+          "status": "passed",
+          "duration": 1.54,
+          "failureMessages": []
+        },
+        {
+          "title": "GET /api/products/[id] returns homepage and catalog products and 404 for unknown id",
+          "fullName": "Products & Search API Integration Tests GET /api/search & GET /api/search/suggestions GET /api/products/[id] returns homepage and catalog products and 404 for unknown id",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/search & GET /api/search/suggestions"
+          ],
+          "status": "passed",
+          "duration": 1.36,
+          "failureMessages": []
+        },
+        {
+          "title": "GET /api/search/suggestions returns empty arrays when query is blank",
+          "fullName": "Products & Search API Integration Tests GET /api/search & GET /api/search/suggestions GET /api/search/suggestions returns empty arrays when query is blank",
+          "ancestorTitles": [
+            "Products & Search API Integration Tests",
+            "GET /api/search & GET /api/search/suggestions"
+          ],
+          "status": "passed",
+          "duration": 2.42,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/__tests__/integration/system-and-storefront.integration.test.ts",
+      "type": "integration",
+      "status": "passed",
+      "durationMs": 11,
+      "passed": 7,
+      "failed": 0,
+      "total": 7,
+      "assertions": [
+        {
+          "title": "GET /api/hello returns 200 with Hello world JSON",
+          "fullName": "System & Storefront API Integration Tests GET /api/hello returns 200 with Hello world JSON",
+          "ancestorTitles": [
+            "System & Storefront API Integration Tests"
+          ],
+          "status": "passed",
+          "duration": 2.74,
+          "failureMessages": []
+        },
+        {
+          "title": "GET /api/docs returns OpenAPI 3.0.3 JSON with no-store header",
+          "fullName": "System & Storefront API Integration Tests GET /api/docs returns OpenAPI 3.0.3 JSON with no-store header",
+          "ancestorTitles": [
+            "System & Storefront API Integration Tests"
+          ],
+          "status": "passed",
+          "duration": 0.94,
+          "failureMessages": []
+        },
+        {
+          "title": "GET /api/storefront/banners returns hero slides and weekend promo banner from SQLite",
+          "fullName": "System & Storefront API Integration Tests GET /api/storefront/banners returns hero slides and weekend promo banner from SQLite",
+          "ancestorTitles": [
+            "System & Storefront API Integration Tests"
+          ],
+          "status": "passed",
+          "duration": 3.27,
+          "failureMessages": []
+        },
+        {
+          "title": "GET /api/categories returns 8 categories ordered by sort_order",
+          "fullName": "System & Storefront API Integration Tests GET /api/categories returns 8 categories ordered by sort_order",
+          "ancestorTitles": [
+            "System & Storefront API Integration Tests"
+          ],
+          "status": "passed",
+          "duration": 1.08,
+          "failureMessages": []
+        },
+        {
+          "title": "GET /api/brands aggregates catalog product counts per brand",
+          "fullName": "System & Storefront API Integration Tests GET /api/brands aggregates catalog product counts per brand",
+          "ancestorTitles": [
+            "System & Storefront API Integration Tests"
+          ],
+          "status": "passed",
+          "duration": 0.97,
+          "failureMessages": []
+        },
+        {
+          "title": "GET /api/brands/offers returns 4 featured brand offer cards",
+          "fullName": "System & Storefront API Integration Tests GET /api/brands/offers returns 4 featured brand offer cards",
+          "ancestorTitles": [
+            "System & Storefront API Integration Tests"
+          ],
+          "status": "passed",
+          "duration": 0.97,
+          "failureMessages": []
+        },
+        {
+          "title": "GET /api/deals/top-savers returns expiresAt, featuredDeal, and 3 flash deals",
+          "fullName": "System & Storefront API Integration Tests GET /api/deals/top-savers returns expiresAt, featuredDeal, and 3 flash deals",
+          "ancestorTitles": [
+            "System & Storefront API Integration Tests"
+          ],
+          "status": "passed",
+          "duration": 0.98,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/__tests__/unit/auth.unit.test.ts",
+      "type": "unit",
+      "status": "passed",
+      "durationMs": 147,
+      "passed": 9,
+      "failed": 0,
+      "total": 9,
+      "assertions": [
+        {
+          "title": "hashes password with random salt and verifies correctly",
+          "fullName": "Auth & Validation Unit Tests (Pure Functions) hashPassword() & verifyPassword() hashes password with random salt and verifies correctly",
+          "ancestorTitles": [
+            "Auth & Validation Unit Tests (Pure Functions)",
+            "hashPassword() & verifyPassword()"
+          ],
+          "status": "passed",
+          "duration": 145.33,
+          "failureMessages": []
+        },
+        {
+          "title": "signs and verifies a valid HS256 JWT offline",
+          "fullName": "Auth & Validation Unit Tests (Pure Functions) signAccessToken() & verifyAccessToken() signs and verifies a valid HS256 JWT offline",
+          "ancestorTitles": [
+            "Auth & Validation Unit Tests (Pure Functions)",
+            "signAccessToken() & verifyAccessToken()"
+          ],
+          "status": "passed",
+          "duration": 0.56,
+          "failureMessages": []
+        },
+        {
+          "title": "rejects tampered, malformed, and expired tokens",
+          "fullName": "Auth & Validation Unit Tests (Pure Functions) signAccessToken() & verifyAccessToken() rejects tampered, malformed, and expired tokens",
+          "ancestorTitles": [
+            "Auth & Validation Unit Tests (Pure Functions)",
+            "signAccessToken() & verifyAccessToken()"
+          ],
+          "status": "passed",
+          "duration": 0.2,
+          "failureMessages": []
+        },
+        {
+          "title": "extracts token from valid Bearer headers case-insensitively",
+          "fullName": "Auth & Validation Unit Tests (Pure Functions) extractBearerTokenFromHeader() extracts token from valid Bearer headers case-insensitively",
+          "ancestorTitles": [
+            "Auth & Validation Unit Tests (Pure Functions)",
+            "extractBearerTokenFromHeader()"
+          ],
+          "status": "passed",
+          "duration": 0.16,
+          "failureMessages": []
+        },
+        {
+          "title": "returns null for missing or non-Bearer headers",
+          "fullName": "Auth & Validation Unit Tests (Pure Functions) extractBearerTokenFromHeader() returns null for missing or non-Bearer headers",
+          "ancestorTitles": [
+            "Auth & Validation Unit Tests (Pure Functions)",
+            "extractBearerTokenFromHeader()"
+          ],
+          "status": "passed",
+          "duration": 0.1,
+          "failureMessages": []
+        },
+        {
+          "title": "prioritizes authenticated userId over session header, cookie, and guest fallback",
+          "fullName": "Auth & Validation Unit Tests (Pure Functions) resolveOwnerKeyFromInputs() prioritizes authenticated userId over session header, cookie, and guest fallback",
+          "ancestorTitles": [
+            "Auth & Validation Unit Tests (Pure Functions)",
+            "resolveOwnerKeyFromInputs()"
+          ],
+          "status": "passed",
+          "duration": 0.12,
+          "failureMessages": []
+        },
+        {
+          "title": "truncates overly long session identifiers to 64 chars",
+          "fullName": "Auth & Validation Unit Tests (Pure Functions) resolveOwnerKeyFromInputs() truncates overly long session identifiers to 64 chars",
+          "ancestorTitles": [
+            "Auth & Validation Unit Tests (Pure Functions)",
+            "resolveOwnerKeyFromInputs()"
+          ],
+          "status": "passed",
+          "duration": 0.06,
+          "failureMessages": []
+        },
+        {
+          "title": "normalizes and validates email addresses",
+          "fullName": "Auth & Validation Unit Tests (Pure Functions) normalizeEmail(), isValidEmail(), & validateRegistrationInput() normalizes and validates email addresses",
+          "ancestorTitles": [
+            "Auth & Validation Unit Tests (Pure Functions)",
+            "normalizeEmail(), isValidEmail(), & validateRegistrationInput()"
+          ],
+          "status": "passed",
+          "duration": 0.18,
+          "failureMessages": []
+        },
+        {
+          "title": "validates registration payloads for email, password strength, and confirmation",
+          "fullName": "Auth & Validation Unit Tests (Pure Functions) normalizeEmail(), isValidEmail(), & validateRegistrationInput() validates registration payloads for email, password strength, and confirmation",
+          "ancestorTitles": [
+            "Auth & Validation Unit Tests (Pure Functions)",
+            "normalizeEmail(), isValidEmail(), & validateRegistrationInput()"
+          ],
+          "status": "passed",
+          "duration": 0.49,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/__tests__/unit/cart.unit.test.ts",
+      "type": "unit",
+      "status": "passed",
+      "durationMs": 6,
+      "passed": 6,
+      "failed": 0,
+      "total": 6,
+      "assertions": [
+        {
+          "title": "returns zeros for an empty cart",
+          "fullName": "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite) calculateCartTotals() returns zeros for an empty cart",
+          "ancestorTitles": [
+            "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite)",
+            "calculateCartTotals()"
+          ],
+          "status": "passed",
+          "duration": 0.95,
+          "failureMessages": []
+        },
+        {
+          "title": "aggregates item quantities and rounds subtotal to 2 decimals",
+          "fullName": "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite) calculateCartTotals() aggregates item quantities and rounds subtotal to 2 decimals",
+          "ancestorTitles": [
+            "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite)",
+            "calculateCartTotals()"
+          ],
+          "status": "passed",
+          "duration": 0.1,
+          "failureMessages": []
+        },
+        {
+          "title": "accepts positive integers and rejects zero, negative, float, or non-numbers",
+          "fullName": "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite) validateCartQuantity() accepts positive integers and rejects zero, negative, float, or non-numbers",
+          "ancestorTitles": [
+            "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite)",
+            "validateCartQuantity()"
+          ],
+          "status": "passed",
+          "duration": 0.44,
+          "failureMessages": []
+        },
+        {
+          "title": "normalizes valid items and defaults omitted quantity to 1",
+          "fullName": "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite) validateCartItemsInput() normalizes valid items and defaults omitted quantity to 1",
+          "ancestorTitles": [
+            "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite)",
+            "validateCartItemsInput()"
+          ],
+          "status": "passed",
+          "duration": 0.14,
+          "failureMessages": []
+        },
+        {
+          "title": "rejects empty arrays, missing productId, or invalid quantities",
+          "fullName": "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite) validateCartItemsInput() rejects empty arrays, missing productId, or invalid quantities",
+          "ancestorTitles": [
+            "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite)",
+            "validateCartItemsInput()"
+          ],
+          "status": "passed",
+          "duration": 0.12,
+          "failureMessages": []
+        },
+        {
+          "title": "reads joined product rows and computes totals for the given ownerKey",
+          "fullName": "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite) getCartSnapshot() (isolated :memory: SQLite) reads joined product rows and computes totals for the given ownerKey",
+          "ancestorTitles": [
+            "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite)",
+            "getCartSnapshot() (isolated :memory: SQLite)"
+          ],
+          "status": "passed",
+          "duration": 4.44,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/__tests__/unit/db.unit.test.ts",
+      "type": "unit",
+      "status": "passed",
+      "durationMs": 6,
+      "passed": 5,
+      "failed": 0,
+      "total": 5,
+      "assertions": [
+        {
+          "title": "maps all populated fields and converts in_stock=1 to true",
+          "fullName": "Database Layer Unit Tests mapProductRow() maps all populated fields and converts in_stock=1 to true",
+          "ancestorTitles": [
+            "Database Layer Unit Tests",
+            "mapProductRow()"
+          ],
+          "status": "passed",
+          "duration": 1.37,
+          "failureMessages": []
+        },
+        {
+          "title": "omits null optional fields and converts in_stock=0 to false",
+          "fullName": "Database Layer Unit Tests mapProductRow() omits null optional fields and converts in_stock=0 to false",
+          "ancestorTitles": [
+            "Database Layer Unit Tests",
+            "mapProductRow()"
+          ],
+          "status": "passed",
+          "duration": 0.32,
+          "failureMessages": []
+        },
+        {
+          "title": "maps database review columns to API Review shape",
+          "fullName": "Database Layer Unit Tests mapReviewRow() maps database review columns to API Review shape",
+          "ancestorTitles": [
+            "Database Layer Unit Tests",
+            "mapReviewRow()"
+          ],
+          "status": "passed",
+          "duration": 0.18,
+          "failureMessages": []
+        },
+        {
+          "title": "creates all 12 tables and query indexes",
+          "fullName": "Database Layer Unit Tests getDb() schema initialization & seeding creates all 12 tables and query indexes",
+          "ancestorTitles": [
+            "Database Layer Unit Tests",
+            "getDb() schema initialization & seeding"
+          ],
+          "status": "passed",
+          "duration": 3.27,
+          "failureMessages": []
+        },
+        {
+          "title": "seeds expected record counts idempotently",
+          "fullName": "Database Layer Unit Tests getDb() schema initialization & seeding seeds expected record counts idempotently",
+          "ancestorTitles": [
+            "Database Layer Unit Tests",
+            "getDb() schema initialization & seeding"
+          ],
+          "status": "passed",
+          "duration": 1.45,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/__tests__/unit/openapi.unit.test.ts",
+      "type": "unit",
+      "status": "passed",
+      "durationMs": 6,
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "assertions": [
+        {
+          "title": "declares valid OpenAPI 3.0.3 metadata",
+          "fullName": "OpenAPI Specification Unit Tests declares valid OpenAPI 3.0.3 metadata",
+          "ancestorTitles": [
+            "OpenAPI Specification Unit Tests"
+          ],
+          "status": "passed",
+          "duration": 0.8,
+          "failureMessages": []
+        },
+        {
+          "title": "documents all 23 backend endpoint paths and maps each to an implemented route handler",
+          "fullName": "OpenAPI Specification Unit Tests documents all 23 backend endpoint paths and maps each to an implemented route handler",
+          "ancestorTitles": [
+            "OpenAPI Specification Unit Tests"
+          ],
+          "status": "passed",
+          "duration": 1.46,
+          "failureMessages": []
+        },
+        {
+          "title": "resolves every internal $ref schema in components.schemas",
+          "fullName": "OpenAPI Specification Unit Tests resolves every internal $ref schema in components.schemas",
+          "ancestorTitles": [
+            "OpenAPI Specification Unit Tests"
+          ],
+          "status": "passed",
+          "duration": 3.26,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/__tests__/unit/product-details.unit.test.ts",
+      "type": "unit",
+      "status": "passed",
+      "durationMs": 1,
+      "passed": 4,
+      "failed": 0,
+      "total": 4,
+      "assertions": [
+        {
+          "title": "places product image first in galleryImages and populates highlights",
+          "fullName": "Product Details Helper Unit Tests (Pure Functions) buildProductDetailMetadata() places product image first in galleryImages and populates highlights",
+          "ancestorTitles": [
+            "Product Details Helper Unit Tests (Pure Functions)",
+            "buildProductDetailMetadata()"
+          ],
+          "status": "passed",
+          "duration": 0.8,
+          "failureMessages": []
+        },
+        {
+          "title": "returns category-specific nutrition and cold-chain storage specs",
+          "fullName": "Product Details Helper Unit Tests (Pure Functions) buildProductDetailMetadata() returns category-specific nutrition and cold-chain storage specs",
+          "ancestorTitles": [
+            "Product Details Helper Unit Tests (Pure Functions)",
+            "buildProductDetailMetadata()"
+          ],
+          "status": "passed",
+          "duration": 0.12,
+          "failureMessages": []
+        },
+        {
+          "title": "falls back gracefully to default metadata for unknown categories",
+          "fullName": "Product Details Helper Unit Tests (Pure Functions) buildProductDetailMetadata() falls back gracefully to default metadata for unknown categories",
+          "ancestorTitles": [
+            "Product Details Helper Unit Tests (Pure Functions)",
+            "buildProductDetailMetadata()"
+          ],
+          "status": "passed",
+          "duration": 0.08,
+          "failureMessages": []
+        },
+        {
+          "title": "sums prices accurately and avoids binary floating-point drift",
+          "fullName": "Product Details Helper Unit Tests (Pure Functions) calculateBundleComboPrice() sums prices accurately and avoids binary floating-point drift",
+          "ancestorTitles": [
+            "Product Details Helper Unit Tests (Pure Functions)",
+            "calculateBundleComboPrice()"
+          ],
+          "status": "passed",
+          "duration": 0.11,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/__tests__/unit/query-utils.unit.test.ts",
+      "type": "unit",
+      "status": "passed",
+      "durationMs": 1,
+      "passed": 5,
+      "failed": 0,
+      "total": 5,
+      "assertions": [
+        {
+          "title": "parses 'true' and '1' as true, everything else as false",
+          "fullName": "Query & Pagination Helper Unit Tests (Pure Functions) parseBooleanParam() parses 'true' and '1' as true, everything else as false",
+          "ancestorTitles": [
+            "Query & Pagination Helper Unit Tests (Pure Functions)",
+            "parseBooleanParam()"
+          ],
+          "status": "passed",
+          "duration": 0.81,
+          "failureMessages": []
+        },
+        {
+          "title": "parses finite numeric strings and returns null otherwise",
+          "fullName": "Query & Pagination Helper Unit Tests (Pure Functions) parseNumberParam() parses finite numeric strings and returns null otherwise",
+          "ancestorTitles": [
+            "Query & Pagination Helper Unit Tests (Pure Functions)",
+            "parseNumberParam()"
+          ],
+          "status": "passed",
+          "duration": 0.18,
+          "failureMessages": []
+        },
+        {
+          "title": "splits comma-separated brand names and trims whitespace",
+          "fullName": "Query & Pagination Helper Unit Tests (Pure Functions) parseBrandsParam() splits comma-separated brand names and trims whitespace",
+          "ancestorTitles": [
+            "Query & Pagination Helper Unit Tests (Pure Functions)",
+            "parseBrandsParam()"
+          ],
+          "status": "passed",
+          "duration": 0.38,
+          "failureMessages": []
+        },
+        {
+          "title": "clamps page >= 1 and limit within [1, maxLimit] and computes offset",
+          "fullName": "Query & Pagination Helper Unit Tests (Pure Functions) clampPagination() clamps page >= 1 and limit within [1, maxLimit] and computes offset",
+          "ancestorTitles": [
+            "Query & Pagination Helper Unit Tests (Pure Functions)",
+            "clampPagination()"
+          ],
+          "status": "passed",
+          "duration": 0.18,
+          "failureMessages": []
+        },
+        {
+          "title": "calculates page counts accurately including zero-item responses",
+          "fullName": "Query & Pagination Helper Unit Tests (Pure Functions) calculateTotalPages() calculates page counts accurately including zero-item responses",
+          "ancestorTitles": [
+            "Query & Pagination Helper Unit Tests (Pure Functions)",
+            "calculateTotalPages()"
+          ],
+          "status": "passed",
+          "duration": 0.13,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/__tests__/unit/reviews.unit.test.ts",
+      "type": "unit",
+      "status": "passed",
+      "durationMs": 3,
+      "passed": 7,
+      "failed": 0,
+      "total": 7,
+      "assertions": [
+        {
+          "title": "parses valid integers and clamps to [1, max]",
+          "fullName": "Reviews Helper Unit Tests (Pure Functions) parsePositiveInt() parses valid integers and clamps to [1, max]",
+          "ancestorTitles": [
+            "Reviews Helper Unit Tests (Pure Functions)",
+            "parsePositiveInt()"
+          ],
+          "status": "passed",
+          "duration": 1.09,
+          "failureMessages": []
+        },
+        {
+          "title": "falls back when input is null, empty, or non-numeric",
+          "fullName": "Reviews Helper Unit Tests (Pure Functions) parsePositiveInt() falls back when input is null, empty, or non-numeric",
+          "ancestorTitles": [
+            "Reviews Helper Unit Tests (Pure Functions)",
+            "parsePositiveInt()"
+          ],
+          "status": "passed",
+          "duration": 0.13,
+          "failureMessages": []
+        },
+        {
+          "title": "formats email local-part into capitalized display name",
+          "fullName": "Reviews Helper Unit Tests (Pure Functions) deriveAuthorName() formats email local-part into capitalized display name",
+          "ancestorTitles": [
+            "Reviews Helper Unit Tests (Pure Functions)",
+            "deriveAuthorName()"
+          ],
+          "status": "passed",
+          "duration": 0.37,
+          "failureMessages": []
+        },
+        {
+          "title": "computes weighted average rating and percentage distribution",
+          "fullName": "Reviews Helper Unit Tests (Pure Functions) calculateReviewSummary() computes weighted average rating and percentage distribution",
+          "ancestorTitles": [
+            "Reviews Helper Unit Tests (Pure Functions)",
+            "calculateReviewSummary()"
+          ],
+          "status": "passed",
+          "duration": 0.4,
+          "failureMessages": []
+        },
+        {
+          "title": "uses fallback rating and zeroed distribution when there are no reviews",
+          "fullName": "Reviews Helper Unit Tests (Pure Functions) calculateReviewSummary() uses fallback rating and zeroed distribution when there are no reviews",
+          "ancestorTitles": [
+            "Reviews Helper Unit Tests (Pure Functions)",
+            "calculateReviewSummary()"
+          ],
+          "status": "passed",
+          "duration": 0.1,
+          "failureMessages": []
+        },
+        {
+          "title": "accepts valid rating (1-5), trimmed comment (>= 5 chars), and optional authorName",
+          "fullName": "Reviews Helper Unit Tests (Pure Functions) validateReviewInput() accepts valid rating (1-5), trimmed comment (>= 5 chars), and optional authorName",
+          "ancestorTitles": [
+            "Reviews Helper Unit Tests (Pure Functions)",
+            "validateReviewInput()"
+          ],
+          "status": "passed",
+          "duration": 0.11,
+          "failureMessages": []
+        },
+        {
+          "title": "rejects out-of-range ratings, non-integers, and short comments",
+          "fullName": "Reviews Helper Unit Tests (Pure Functions) validateReviewInput() rejects out-of-range ratings, non-integers, and short comments",
+          "ancestorTitles": [
+            "Reviews Helper Unit Tests (Pure Functions)",
+            "validateReviewInput()"
+          ],
+          "status": "passed",
+          "duration": 0.36,
+          "failureMessages": []
+        }
+      ]
+    }
+  ]
+}

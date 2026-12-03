@@ -2,12 +2,19 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { NextRequest } from "next/server";
 import { getDb, resetDbForTesting } from "@/lib/db";
 import { POST as registerMember } from "@/app/api/auth/register/route";
+import { POST as loginMember } from "@/app/api/auth/login/route";
+import { GET as getCurrentMember } from "@/app/api/auth/me/route";
+import {
+  GET as getRecentlyViewed,
+  POST as recordRecentlyViewed,
+} from "@/app/api/users/me/recently-viewed/route";
 import { POST as subscribeNewsletter } from "@/app/api/newsletter/subscribe/route";
+import type { Product } from "@/types/product";
 
-function makeJsonPost(url: string, body: unknown) {
+function makeJsonPost(url: string, body: unknown, headers?: Record<string, string>) {
   return new NextRequest(`http://localhost:3000${url}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...headers },
     body: JSON.stringify(body),
   });
 }
@@ -168,6 +175,115 @@ describe("Auth & Newsletter API Integration Tests", () => {
       );
       expect(badJson.status).toBe(400);
       expect((await badJson.json()).error).toBe("INVALID_JSON");
+    });
+  });
+
+  describe("POST /api/auth/login & GET /api/auth/me", () => {
+    it("authenticates a registered member, issues a JWT, and resolves GET /api/auth/me", async () => {
+      const regRes = await registerMember(
+        makeJsonPost("/api/auth/register", {
+          email: "member@farmart.com",
+          password: "StrongPassword123!",
+          confirmPassword: "StrongPassword123!",
+        })
+      );
+      expect(regRes.status).toBe(201);
+      const registered = await regRes.json();
+
+      const loginRes = await loginMember(
+        makeJsonPost("/api/auth/login", {
+          email: "MEMBER@farmart.com",
+          password: "StrongPassword123!",
+        })
+      );
+      expect(loginRes.status).toBe(200);
+      const loginData = await loginRes.json();
+      expect(typeof loginData.accessToken).toBe("string");
+      expect(loginData.accessToken.split(".")).toHaveLength(3);
+      expect(loginData.user).toEqual(registered.user);
+
+      const meRes = await getCurrentMember(
+        new NextRequest("http://localhost:3000/api/auth/me", {
+          headers: { Authorization: `Bearer ${loginData.accessToken}` },
+        })
+      );
+      expect(meRes.status).toBe(200);
+      expect(await meRes.json()).toEqual(registered.user);
+    });
+
+    it("returns 401 on wrong password, unknown email, or missing/invalid bearer token", async () => {
+      await registerMember(
+        makeJsonPost("/api/auth/register", {
+          email: "real@farmart.com",
+          password: "RightPassword1!",
+          confirmPassword: "RightPassword1!",
+        })
+      );
+
+      const wrongPass = await loginMember(
+        makeJsonPost("/api/auth/login", {
+          email: "real@farmart.com",
+          password: "WrongPassword!",
+        })
+      );
+      expect(wrongPass.status).toBe(401);
+      expect((await wrongPass.json()).error).toBe("INVALID_CREDENTIALS");
+
+      const noAuth = await getCurrentMember(
+        new NextRequest("http://localhost:3000/api/auth/me")
+      );
+      expect(noAuth.status).toBe(401);
+
+      const badToken = await getCurrentMember(
+        new NextRequest("http://localhost:3000/api/auth/me", {
+          headers: { Authorization: "Bearer invalid.jwt.token" },
+        })
+      );
+      expect(badToken.status).toBe(401);
+    });
+  });
+
+  describe("GET & POST /api/users/me/recently-viewed", () => {
+    it("records product views (204) and returns them ordered most recent first without duplicates", async () => {
+      const headers = { "x-session-id": "recent-session-1" };
+
+      const r1 = await recordRecentlyViewed(
+        makeJsonPost("/api/users/me/recently-viewed", { productId: "prod-1" }, headers)
+      );
+      expect(r1.status).toBe(204);
+
+      const r2 = await recordRecentlyViewed(
+        makeJsonPost("/api/users/me/recently-viewed", { productId: "prod-3" }, headers)
+      );
+      expect(r2.status).toBe(204);
+
+      // Re-view prod-1 later so it moves to the top
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      const r3 = await recordRecentlyViewed(
+        makeJsonPost("/api/users/me/recently-viewed", { productId: "prod-1" }, headers)
+      );
+      expect(r3.status).toBe(204);
+
+      const listRes = await getRecentlyViewed(
+        new NextRequest("http://localhost:3000/api/users/me/recently-viewed", {
+          headers,
+        })
+      );
+      expect(listRes.status).toBe(200);
+      const data = await listRes.json();
+      expect(data.items.map((p: Product) => p.id)).toEqual(["prod-1", "prod-3"]);
+    });
+
+    it("returns 400 for missing productId and 404 for unknown product", async () => {
+      const bad = await recordRecentlyViewed(
+        makeJsonPost("/api/users/me/recently-viewed", { productId: "" })
+      );
+      expect(bad.status).toBe(400);
+
+      const missing = await recordRecentlyViewed(
+        makeJsonPost("/api/users/me/recently-viewed", { productId: "unknown-999" })
+      );
+      expect(missing.status).toBe(404);
     });
   });
 });
