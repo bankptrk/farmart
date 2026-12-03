@@ -78,7 +78,7 @@ const CATEGORY_META: Record<
 > = {
   all: {
     label: "All UI Flows",
-    detailLabel: "All Flows (18)",
+    detailLabel: `All Flows (${PAGE_FLOW_LINKS.length})`,
     color: "#191c1f",
     badgeBg: "bg-gray-900",
     badgeText: "text-white",
@@ -134,10 +134,11 @@ function buildInitialNodes(
 ): AppFlowNode[] {
   const positions: Record<string, { x: number; y: number }> = {
     "page-home": { x: 40, y: 140 },
-    "page-products": { x: 560, y: 140 },
-    "page-product-detail": { x: 1080, y: 140 },
-    "page-design": { x: 260, y: 860 },
-    "page-overview": { x: 860, y: 860 },
+    "page-products": { x: 540, y: 140 },
+    "page-product-detail": { x: 1040, y: 140 },
+    "page-cart": { x: 1540, y: 140 },
+    "page-design": { x: 340, y: 860 },
+    "page-overview": { x: 960, y: 860 },
   };
 
   const pageNodes: AppFlowNode[] = PROJECT_PAGES.map((page) => ({
@@ -477,6 +478,50 @@ function buildInitialEdges(activeCategory: FlowCategory | "all"): AppFlowEdge[] 
         curvature: 0.2,
       },
     },
+    // 13. Product Detail -> Shopping Cart (/cart)
+    {
+      id: "e-detail-cart-shopping",
+      source: "page-product-detail",
+      target: "page-cart",
+      sourceHandle: "right-source",
+      targetHandle: "left-target",
+      type: "uiFlow",
+      animated: true,
+      markerEnd: { type: MarkerType.ArrowClosed, color: "#d97706", width: 18, height: 18 },
+      data: {
+        label: "Your Cart / View Cart Toast",
+        subLabel: "➔ /cart",
+        category: "shopping",
+        color: "#d97706",
+        badgeBg: "bg-amber-100",
+        badgeText: "text-amber-950",
+        badgeBorder: "border-amber-400",
+        isHighlighted: isMatch("shopping"),
+        curvature: 0.18,
+      },
+    },
+    // 14. Shopping Cart (/cart) -> Products (/products)
+    {
+      id: "e-cart-products-back",
+      source: "page-cart",
+      target: "page-products",
+      sourceHandle: "bottom-source",
+      targetHandle: "bottom-target",
+      type: "uiFlow",
+      animated: false,
+      markerEnd: { type: MarkerType.ArrowClosed, color: "#0284c7", width: 18, height: 18 },
+      data: {
+        label: "Continue Shopping / Browse Groceries",
+        subLabel: "/cart ➔ /products",
+        category: "breadcrumb",
+        color: "#0284c7",
+        badgeBg: "bg-sky-50",
+        badgeText: "text-sky-900",
+        badgeBorder: "border-sky-300",
+        isHighlighted: isMatch("breadcrumb"),
+        curvature: 0.35,
+      },
+    },
   ];
 
   return edges;
@@ -813,6 +858,7 @@ function OverviewPageContent() {
                     if (node.id === "page-home") return "#fab528";
                     if (node.id === "page-products") return "#10b981";
                     if (node.id === "page-product-detail") return "#0284c7";
+                    if (node.id === "page-cart") return "#f59e0b";
                     if (node.id === "page-design") return "#d97706";
                     if (node.id === "page-overview") return "#ea580c";
                     return "#94a3b8";
@@ -1059,7 +1105,7 @@ function OverviewPageContent() {
                 onChange={(e) => setTableFilterPage(e.target.value)}
                 className="min-h-[40px] bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-xs font-bold text-gray-900 focus:outline-none focus:border-amber-400 cursor-pointer"
               >
-                <option value="all">All Pages (5 Routes)</option>
+                <option value="all">All Pages ({PROJECT_PAGES.length} Routes)</option>
                 {PROJECT_PAGES.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.route} — {p.title}

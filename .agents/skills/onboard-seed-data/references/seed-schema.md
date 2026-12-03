@@ -2,7 +2,8 @@
 
 ## SQLite Database Location
 - Default path: `data/farmart.db` (overridable via `FARMART_DB_PATH` env var or `--db` flag)
-- Source of truth for schema & initial seed: `src/lib/db.ts` and `src/data/products.ts`
+- Source of truth for schema: `src/lib/db.ts` (schema & connection only; no embedded seed data)
+- Source of truth for initial seed data: `.agents/skills/onboard-seed-data/resources/seed-data.json` + `.agents/skills/onboard-seed-data/scripts/seed-db.mjs`
 - Runtime requirement: **Node.js >= 22.5** (uses built-in `node:sqlite`, zero native compilation required)
 
 ## Seeded Tables & Expected Record Counts

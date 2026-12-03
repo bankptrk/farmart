@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { NextRequest } from "next/server";
 import { resetDbForTesting } from "@/lib/db";
+import { seedTestDb } from "../helpers/seed-test-db";
 import { GET as getProductById } from "@/app/api/products/[id]/route";
 import { GET as getRelatedProducts } from "@/app/api/products/[id]/related/route";
 import { GET as getProductBundle } from "@/app/api/products/[id]/bundle/route";
@@ -20,6 +21,7 @@ describe("Product Detail, Related, Bundle & Reviews API Integration Tests", () =
   beforeEach(() => {
     process.env.FARMART_DB_PATH = ":memory:";
     resetDbForTesting();
+    seedTestDb();
   });
 
   afterEach(() => {

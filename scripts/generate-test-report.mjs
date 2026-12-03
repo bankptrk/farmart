@@ -3,6 +3,7 @@ import path from "node:path";
 
 const rootDir = process.cwd();
 const inputPath = path.join(rootDir, "data", "test-results.json");
+const coverageSummaryPath = path.join(rootDir, "coverage", "coverage-summary.json");
 const outputPath = path.join(rootDir, "src", "data", "testReport.json");
 
 if (!fs.existsSync(inputPath)) {
@@ -12,8 +13,70 @@ if (!fs.existsSync(inputPath)) {
 
 const raw = JSON.parse(fs.readFileSync(inputPath, "utf8"));
 
+function normalizeMetric(metric) {
+  const total = Number(metric?.total ?? 0);
+  const covered = Number(metric?.covered ?? 0);
+  const skipped = Number(metric?.skipped ?? 0);
+  const pct =
+    typeof metric?.pct === "number" && Number.isFinite(metric.pct)
+      ? Number(metric.pct.toFixed(2))
+      : total > 0
+        ? Number(((covered / total) * 100).toFixed(2))
+        : 100;
+  return { total, covered, skipped, pct };
+}
+
+function loadCoverageReport() {
+  if (!fs.existsSync(coverageSummaryPath)) {
+    return null;
+  }
+
+  try {
+    const rawCoverage = JSON.parse(fs.readFileSync(coverageSummaryPath, "utf8"));
+    const totalEntry = rawCoverage.total;
+    if (!totalEntry) return null;
+
+    const summary = {
+      lines: normalizeMetric(totalEntry.lines),
+      statements: normalizeMetric(totalEntry.statements),
+      functions: normalizeMetric(totalEntry.functions),
+      branches: normalizeMetric(totalEntry.branches),
+    };
+
+    const files = Object.entries(rawCoverage)
+      .filter(([key]) => key !== "total")
+      .map(([absPath, entry]) => {
+        const relFile = path.relative(rootDir, absPath).split(path.sep).join("/");
+        const group = relFile.startsWith("src/lib/")
+          ? "lib"
+          : relFile.startsWith("src/app/api/")
+            ? "api"
+            : "other";
+        return {
+          file: relFile,
+          group,
+          lines: normalizeMetric(entry.lines),
+          statements: normalizeMetric(entry.statements),
+          functions: normalizeMetric(entry.functions),
+          branches: normalizeMetric(entry.branches),
+        };
+      })
+      .sort((a, b) => a.file.localeCompare(b.file));
+
+    return {
+      provider: "v8",
+      scope: "src/lib/**/*.ts & src/app/api/**/*.ts",
+      summary,
+      files,
+    };
+  } catch (err) {
+    console.warn("Warning: Could not parse coverage-summary.json:", err);
+    return null;
+  }
+}
+
 const suites = (raw.testResults || []).map((suite) => {
-  const relPath = path.relative(rootDir, suite.name || "");
+  const relPath = path.relative(rootDir, suite.name || "").split(path.sep).join("/");
   const isUnit = relPath.includes("/unit/") || relPath.includes(".unit.");
   const type = isUnit ? "unit" : "integration";
   const assertions = (suite.assertionResults || []).map((a) => ({
@@ -57,6 +120,7 @@ const integrationTestsCount = suites
 const totalDurationMs = suites.reduce((acc, s) => acc + s.durationMs, 0);
 const generatedAt = new Date().toISOString();
 const overallSuccess = Boolean(raw.success) && failedTests === 0;
+const coverage = loadCoverageReport();
 
 const report = {
   generatedAt,
@@ -68,6 +132,7 @@ const report = {
   unitTestsCount,
   integrationTestsCount,
   totalDurationMs,
+  coverage,
   suites,
 };
 
@@ -77,3 +142,9 @@ fs.writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
 console.log(
   `Generated test report data for /test-report: ${path.relative(rootDir, outputPath)} (${passedTests}/${totalTests} passed)`
 );
+if (coverage) {
+  const s = coverage.summary;
+  console.log(
+    `Code Coverage (${coverage.files.length} files): Lines ${s.lines.pct}% | Statements ${s.statements.pct}% | Functions ${s.functions.pct}% | Branches ${s.branches.pct}%`
+  );
+}

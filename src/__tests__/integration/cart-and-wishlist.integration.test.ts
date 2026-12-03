@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { NextRequest } from "next/server";
 import { resetDbForTesting } from "@/lib/db";
+import { seedTestDb } from "../helpers/seed-test-db";
 import { GET as getCart, DELETE as clearCart } from "@/app/api/cart/route";
 import { POST as addCartItems } from "@/app/api/cart/items/route";
 import {
@@ -21,6 +22,7 @@ describe("Cart & Wishlist API Integration Tests", () => {
   beforeEach(() => {
     process.env.FARMART_DB_PATH = ":memory:";
     resetDbForTesting();
+    seedTestDb();
   });
 
   afterEach(() => {
@@ -72,7 +74,7 @@ describe("Cart & Wishlist API Integration Tests", () => {
       expect(afterInc.cartCount).toBe(4);
       expect(afterInc.items.find((i: { id: string }) => i.id === "prod-1").quantity).toBe(3);
 
-      // PATCH item quantity
+      // PATCH item quantity — must keep original item order stable
       const patchRes = await updateCartItem(
         makeReq("/api/cart/items/prod-1", {
           method: "PATCH",
@@ -85,6 +87,10 @@ describe("Cart & Wishlist API Integration Tests", () => {
       const afterPatch = await patchRes.json();
       expect(afterPatch.cartCount).toBe(6);
       expect(afterPatch.cartTotal).toBe(52.49);
+      expect(afterPatch.items.map((i: { id: string }) => i.id)).toEqual([
+        "prod-1",
+        "prod-2",
+      ]);
 
       // DELETE single item
       const delItemRes = await removeCartItem(

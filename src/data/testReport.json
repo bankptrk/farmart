@@ -1,19 +1,1003 @@
 {
-  "generatedAt": "2026-12-02T02:50:13.837Z",
+  "generatedAt": "2026-12-03T08:23:56.091Z",
   "overallSuccess": true,
-  "totalTests": 85,
-  "passedTests": 85,
+  "totalTests": 87,
+  "passedTests": 87,
   "failedTests": 0,
   "passRate": "100.0",
-  "unitTestsCount": 39,
+  "unitTestsCount": 41,
   "integrationTestsCount": 46,
-  "totalDurationMs": 590,
+  "totalDurationMs": 810,
+  "coverage": {
+    "provider": "v8",
+    "scope": "src/lib/**/*.ts & src/app/api/**/*.ts",
+    "summary": {
+      "lines": {
+        "total": 625,
+        "covered": 573,
+        "skipped": 0,
+        "pct": 91.68
+      },
+      "statements": {
+        "total": 649,
+        "covered": 589,
+        "skipped": 0,
+        "pct": 90.75
+      },
+      "functions": {
+        "total": 84,
+        "covered": 82,
+        "skipped": 0,
+        "pct": 97.61
+      },
+      "branches": {
+        "total": 393,
+        "covered": 328,
+        "skipped": 0,
+        "pct": 83.46
+      }
+    },
+    "files": [
+      {
+        "file": "src/app/api/auth/login/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 13,
+          "covered": 11,
+          "skipped": 0,
+          "pct": 84.61
+        },
+        "statements": {
+          "total": 13,
+          "covered": 11,
+          "skipped": 0,
+          "pct": 84.61
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 12,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 75
+        }
+      },
+      {
+        "file": "src/app/api/auth/me/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/auth/register/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 17,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 17,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/brands/offers/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/brands/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/cart/items/[productId]/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 20,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 95
+        },
+        "statements": {
+          "total": 20,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 95
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/cart/items/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 25,
+          "covered": 22,
+          "skipped": 0,
+          "pct": 88
+        },
+        "statements": {
+          "total": 25,
+          "covered": 22,
+          "skipped": 0,
+          "pct": 88
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/cart/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/categories/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/deals/top-savers/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 4,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 50
+        }
+      },
+      {
+        "file": "src/app/api/docs/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/hello/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/newsletter/subscribe/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 11,
+          "covered": 11,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 11,
+          "covered": 11,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/products/[id]/bundle/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 14,
+          "covered": 12,
+          "skipped": 0,
+          "pct": 85.71
+        },
+        "statements": {
+          "total": 14,
+          "covered": 12,
+          "skipped": 0,
+          "pct": 85.71
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 6,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 66.66
+        }
+      },
+      {
+        "file": "src/app/api/products/[id]/related/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 6,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 66.66
+        }
+      },
+      {
+        "file": "src/app/api/products/[id]/reviews/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 37,
+          "covered": 33,
+          "skipped": 0,
+          "pct": 89.18
+        },
+        "statements": {
+          "total": 37,
+          "covered": 33,
+          "skipped": 0,
+          "pct": 89.18
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 14,
+          "covered": 12,
+          "skipped": 0,
+          "pct": 85.71
+        }
+      },
+      {
+        "file": "src/app/api/products/[id]/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 10,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 10,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 4,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 75
+        }
+      },
+      {
+        "file": "src/app/api/products/best-sellers/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 16,
+          "covered": 16,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 16,
+          "covered": 16,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 14,
+          "covered": 11,
+          "skipped": 0,
+          "pct": 78.57
+        }
+      },
+      {
+        "file": "src/app/api/products/just-landing/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 12,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 83.33
+        }
+      },
+      {
+        "file": "src/app/api/products/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 66,
+          "covered": 62,
+          "skipped": 0,
+          "pct": 93.93
+        },
+        "statements": {
+          "total": 68,
+          "covered": 64,
+          "skipped": 0,
+          "pct": 94.11
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 36,
+          "covered": 33,
+          "skipped": 0,
+          "pct": 91.66
+        }
+      },
+      {
+        "file": "src/app/api/search/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 73,
+          "covered": 48,
+          "skipped": 0,
+          "pct": 65.75
+        },
+        "statements": {
+          "total": 75,
+          "covered": 49,
+          "skipped": 0,
+          "pct": 65.33
+        },
+        "functions": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "branches": {
+          "total": 39,
+          "covered": 21,
+          "skipped": 0,
+          "pct": 53.84
+        }
+      },
+      {
+        "file": "src/app/api/search/suggestions/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 20,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 85
+        },
+        "statements": {
+          "total": 20,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 85
+        },
+        "functions": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "branches": {
+          "total": 15,
+          "covered": 11,
+          "skipped": 0,
+          "pct": 73.33
+        }
+      },
+      {
+        "file": "src/app/api/storefront/banners/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 2,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 50
+        }
+      },
+      {
+        "file": "src/app/api/users/me/recently-viewed/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 18,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 94.44
+        },
+        "statements": {
+          "total": 18,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 94.44
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 6,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 83.33
+        }
+      },
+      {
+        "file": "src/app/api/wishlist/[productId]/toggle/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 14,
+          "covered": 14,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 14,
+          "covered": 14,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/app/api/wishlist/route.ts",
+        "group": "api",
+        "lines": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 7,
+          "covered": 7,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/lib/auth.ts",
+        "group": "lib",
+        "lines": {
+          "total": 81,
+          "covered": 79,
+          "skipped": 0,
+          "pct": 97.53
+        },
+        "statements": {
+          "total": 92,
+          "covered": 84,
+          "skipped": 0,
+          "pct": 91.3
+        },
+        "functions": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 68,
+          "covered": 59,
+          "skipped": 0,
+          "pct": 86.76
+        }
+      },
+      {
+        "file": "src/lib/cart-pricing.ts",
+        "group": "lib",
+        "lines": {
+          "total": 29,
+          "covered": 28,
+          "skipped": 0,
+          "pct": 96.55
+        },
+        "statements": {
+          "total": 29,
+          "covered": 28,
+          "skipped": 0,
+          "pct": 96.55
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 22,
+          "covered": 20,
+          "skipped": 0,
+          "pct": 90.9
+        }
+      },
+      {
+        "file": "src/lib/cart.ts",
+        "group": "lib",
+        "lines": {
+          "total": 28,
+          "covered": 27,
+          "skipped": 0,
+          "pct": 96.42
+        },
+        "statements": {
+          "total": 28,
+          "covered": 27,
+          "skipped": 0,
+          "pct": 96.42
+        },
+        "functions": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 21,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 90.47
+        }
+      },
+      {
+        "file": "src/lib/db.ts",
+        "group": "lib",
+        "lines": {
+          "total": 19,
+          "covered": 16,
+          "skipped": 0,
+          "pct": 84.21
+        },
+        "statements": {
+          "total": 19,
+          "covered": 16,
+          "skipped": 0,
+          "pct": 84.21
+        },
+        "functions": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 24,
+          "covered": 20,
+          "skipped": 0,
+          "pct": 83.33
+        }
+      },
+      {
+        "file": "src/lib/openapi.ts",
+        "group": "lib",
+        "lines": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/lib/product-details.ts",
+        "group": "lib",
+        "lines": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/lib/query-utils.ts",
+        "group": "lib",
+        "lines": {
+          "total": 14,
+          "covered": 14,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 18,
+          "covered": 18,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 24,
+          "covered": 24,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      {
+        "file": "src/lib/reviews.ts",
+        "group": "lib",
+        "lines": {
+          "total": 30,
+          "covered": 30,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 34,
+          "covered": 33,
+          "skipped": 0,
+          "pct": 97.05
+        },
+        "functions": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 38,
+          "covered": 34,
+          "skipped": 0,
+          "pct": 89.47
+        }
+      }
+    ]
+  },
   "suites": [
     {
       "name": "src/__tests__/integration/auth-and-newsletter.integration.test.ts",
       "type": "integration",
       "status": "passed",
-      "durationMs": 244,
+      "durationMs": 355,
       "passed": 10,
       "failed": 0,
       "total": 10,
@@ -26,7 +1010,7 @@
             "POST /api/auth/register"
           ],
           "status": "passed",
-          "duration": 49.96,
+          "duration": 71.07,
           "failureMessages": []
         },
         {
@@ -37,7 +1021,7 @@
             "POST /api/auth/register"
           ],
           "status": "passed",
-          "duration": 34.28,
+          "duration": 57.21,
           "failureMessages": []
         },
         {
@@ -48,7 +1032,7 @@
             "POST /api/auth/register"
           ],
           "status": "passed",
-          "duration": 1.11,
+          "duration": 3.8,
           "failureMessages": []
         },
         {
@@ -59,7 +1043,7 @@
             "POST /api/newsletter/subscribe"
           ],
           "status": "passed",
-          "duration": 1.39,
+          "duration": 2.41,
           "failureMessages": []
         },
         {
@@ -70,7 +1054,7 @@
             "POST /api/newsletter/subscribe"
           ],
           "status": "passed",
-          "duration": 1.44,
+          "duration": 2.64,
           "failureMessages": []
         },
         {
@@ -81,7 +1065,7 @@
             "POST /api/newsletter/subscribe"
           ],
           "status": "passed",
-          "duration": 0.35,
+          "duration": 1.17,
           "failureMessages": []
         },
         {
@@ -92,7 +1076,7 @@
             "POST /api/auth/login & GET /api/auth/me"
           ],
           "status": "passed",
-          "duration": 77.26,
+          "duration": 136.53,
           "failureMessages": []
         },
         {
@@ -103,7 +1087,7 @@
             "POST /api/auth/login & GET /api/auth/me"
           ],
           "status": "passed",
-          "duration": 64.26,
+          "duration": 65.86,
           "failureMessages": []
         },
         {
@@ -114,7 +1098,7 @@
             "GET & POST /api/users/me/recently-viewed"
           ],
           "status": "passed",
-          "duration": 12.74,
+          "duration": 13.03,
           "failureMessages": []
         },
         {
@@ -125,7 +1109,7 @@
             "GET & POST /api/users/me/recently-viewed"
           ],
           "status": "passed",
-          "duration": 0.92,
+          "duration": 0.95,
           "failureMessages": []
         }
       ]
@@ -134,7 +1118,7 @@
       "name": "src/__tests__/integration/cart-and-wishlist.integration.test.ts",
       "type": "integration",
       "status": "passed",
-      "durationMs": 20,
+      "durationMs": 24,
       "passed": 5,
       "failed": 0,
       "total": 5,
@@ -147,7 +1131,7 @@
             "Cart endpoints (/api/cart, /api/cart/items, /api/cart/items/[productId])"
           ],
           "status": "passed",
-          "duration": 14.75,
+          "duration": 16.63,
           "failureMessages": []
         },
         {
@@ -158,7 +1142,7 @@
             "Cart endpoints (/api/cart, /api/cart/items, /api/cart/items/[productId])"
           ],
           "status": "passed",
-          "duration": 1.41,
+          "duration": 1.61,
           "failureMessages": []
         },
         {
@@ -169,7 +1153,7 @@
             "Cart endpoints (/api/cart, /api/cart/items, /api/cart/items/[productId])"
           ],
           "status": "passed",
-          "duration": 1.53,
+          "duration": 1.58,
           "failureMessages": []
         },
         {
@@ -180,7 +1164,7 @@
             "Wishlist endpoints (/api/wishlist, /api/wishlist/[productId]/toggle)"
           ],
           "status": "passed",
-          "duration": 1.67,
+          "duration": 2.65,
           "failureMessages": []
         },
         {
@@ -191,7 +1175,7 @@
             "Wishlist endpoints (/api/wishlist, /api/wishlist/[productId]/toggle)"
           ],
           "status": "passed",
-          "duration": 0.72,
+          "duration": 0.97,
           "failureMessages": []
         }
       ]
@@ -200,7 +1184,7 @@
       "name": "src/__tests__/integration/products-detail-and-reviews.integration.test.ts",
       "type": "integration",
       "status": "passed",
-      "durationMs": 108,
+      "durationMs": 132,
       "passed": 8,
       "failed": 0,
       "total": 8,
@@ -213,7 +1197,7 @@
             "GET /api/products/[id] (Full ProductDetail payload)"
           ],
           "status": "passed",
-          "duration": 7.48,
+          "duration": 13.01,
           "failureMessages": []
         },
         {
@@ -224,7 +1208,7 @@
             "GET /api/products/[id]/related"
           ],
           "status": "passed",
-          "duration": 1.96,
+          "duration": 4.8,
           "failureMessages": []
         },
         {
@@ -235,7 +1219,7 @@
             "GET /api/products/[id]/related"
           ],
           "status": "passed",
-          "duration": 2.64,
+          "duration": 2.2,
           "failureMessages": []
         },
         {
@@ -246,7 +1230,7 @@
             "GET /api/products/[id]/bundle"
           ],
           "status": "passed",
-          "duration": 1.28,
+          "duration": 1.8,
           "failureMessages": []
         },
         {
@@ -257,7 +1241,7 @@
             "GET /api/products/[id]/bundle"
           ],
           "status": "passed",
-          "duration": 0.87,
+          "duration": 2.92,
           "failureMessages": []
         },
         {
@@ -268,7 +1252,7 @@
             "GET & POST /api/products/[id]/reviews"
           ],
           "status": "passed",
-          "duration": 3.86,
+          "duration": 3.24,
           "failureMessages": []
         },
         {
@@ -279,7 +1263,7 @@
             "GET & POST /api/products/[id]/reviews"
           ],
           "status": "passed",
-          "duration": 86.91,
+          "duration": 101.09,
           "failureMessages": []
         },
         {
@@ -290,7 +1274,7 @@
             "GET & POST /api/products/[id]/reviews"
           ],
           "status": "passed",
-          "duration": 2.62,
+          "duration": 2.44,
           "failureMessages": []
         }
       ]
@@ -299,7 +1283,7 @@
       "name": "src/__tests__/integration/products-search.integration.test.ts",
       "type": "integration",
       "status": "passed",
-      "durationMs": 37,
+      "durationMs": 53,
       "passed": 16,
       "failed": 0,
       "total": 16,
@@ -312,7 +1296,7 @@
             "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
           ],
           "status": "passed",
-          "duration": 6.76,
+          "duration": 14.22,
           "failureMessages": []
         },
         {
@@ -323,7 +1307,7 @@
             "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
           ],
           "status": "passed",
-          "duration": 1.87,
+          "duration": 2.95,
           "failureMessages": []
         },
         {
@@ -334,7 +1318,7 @@
             "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
           ],
           "status": "passed",
-          "duration": 2.78,
+          "duration": 1.28,
           "failureMessages": []
         },
         {
@@ -345,7 +1329,7 @@
             "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
           ],
           "status": "passed",
-          "duration": 3.9,
+          "duration": 3.48,
           "failureMessages": []
         },
         {
@@ -356,7 +1340,7 @@
             "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
           ],
           "status": "passed",
-          "duration": 2.45,
+          "duration": 2.72,
           "failureMessages": []
         },
         {
@@ -367,7 +1351,7 @@
             "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
           ],
           "status": "passed",
-          "duration": 2.77,
+          "duration": 1.45,
           "failureMessages": []
         },
         {
@@ -378,7 +1362,7 @@
             "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
           ],
           "status": "passed",
-          "duration": 2.4,
+          "duration": 3.95,
           "failureMessages": []
         },
         {
@@ -389,7 +1373,7 @@
             "GET /api/products (Search, Filter, Sort, Pagination, Facets)"
           ],
           "status": "passed",
-          "duration": 1.67,
+          "duration": 4.28,
           "failureMessages": []
         },
         {
@@ -400,7 +1384,7 @@
             "GET /api/products/best-sellers"
           ],
           "status": "passed",
-          "duration": 0.97,
+          "duration": 1.39,
           "failureMessages": []
         },
         {
@@ -411,7 +1395,7 @@
             "GET /api/products/best-sellers"
           ],
           "status": "passed",
-          "duration": 0.96,
+          "duration": 1.05,
           "failureMessages": []
         },
         {
@@ -422,7 +1406,7 @@
             "GET /api/products/just-landing"
           ],
           "status": "passed",
-          "duration": 1.01,
+          "duration": 3.56,
           "failureMessages": []
         },
         {
@@ -433,7 +1417,7 @@
             "GET /api/search & GET /api/search/suggestions"
           ],
           "status": "passed",
-          "duration": 2.23,
+          "duration": 2.1,
           "failureMessages": []
         },
         {
@@ -444,7 +1428,7 @@
             "GET /api/search & GET /api/search/suggestions"
           ],
           "status": "passed",
-          "duration": 2.13,
+          "duration": 1.07,
           "failureMessages": []
         },
         {
@@ -455,7 +1439,7 @@
             "GET /api/search & GET /api/search/suggestions"
           ],
           "status": "passed",
-          "duration": 1.54,
+          "duration": 4.6,
           "failureMessages": []
         },
         {
@@ -466,7 +1450,7 @@
             "GET /api/search & GET /api/search/suggestions"
           ],
           "status": "passed",
-          "duration": 1.36,
+          "duration": 1.83,
           "failureMessages": []
         },
         {
@@ -477,7 +1461,7 @@
             "GET /api/search & GET /api/search/suggestions"
           ],
           "status": "passed",
-          "duration": 2.42,
+          "duration": 1.96,
           "failureMessages": []
         }
       ]
@@ -486,7 +1470,7 @@
       "name": "src/__tests__/integration/system-and-storefront.integration.test.ts",
       "type": "integration",
       "status": "passed",
-      "durationMs": 11,
+      "durationMs": 19,
       "passed": 7,
       "failed": 0,
       "total": 7,
@@ -498,7 +1482,7 @@
             "System & Storefront API Integration Tests"
           ],
           "status": "passed",
-          "duration": 2.74,
+          "duration": 6.8,
           "failureMessages": []
         },
         {
@@ -508,7 +1492,7 @@
             "System & Storefront API Integration Tests"
           ],
           "status": "passed",
-          "duration": 0.94,
+          "duration": 1.85,
           "failureMessages": []
         },
         {
@@ -518,7 +1502,7 @@
             "System & Storefront API Integration Tests"
           ],
           "status": "passed",
-          "duration": 3.27,
+          "duration": 1.75,
           "failureMessages": []
         },
         {
@@ -528,7 +1512,7 @@
             "System & Storefront API Integration Tests"
           ],
           "status": "passed",
-          "duration": 1.08,
+          "duration": 0.97,
           "failureMessages": []
         },
         {
@@ -538,7 +1522,7 @@
             "System & Storefront API Integration Tests"
           ],
           "status": "passed",
-          "duration": 0.97,
+          "duration": 0.89,
           "failureMessages": []
         },
         {
@@ -548,7 +1532,7 @@
             "System & Storefront API Integration Tests"
           ],
           "status": "passed",
-          "duration": 0.97,
+          "duration": 3.23,
           "failureMessages": []
         },
         {
@@ -558,7 +1542,7 @@
             "System & Storefront API Integration Tests"
           ],
           "status": "passed",
-          "duration": 0.98,
+          "duration": 2.79,
           "failureMessages": []
         }
       ]
@@ -567,7 +1551,7 @@
       "name": "src/__tests__/unit/auth.unit.test.ts",
       "type": "unit",
       "status": "passed",
-      "durationMs": 147,
+      "durationMs": 197,
       "passed": 9,
       "failed": 0,
       "total": 9,
@@ -580,7 +1564,7 @@
             "hashPassword() & verifyPassword()"
           ],
           "status": "passed",
-          "duration": 145.33,
+          "duration": 192.68,
           "failureMessages": []
         },
         {
@@ -591,7 +1575,7 @@
             "signAccessToken() & verifyAccessToken()"
           ],
           "status": "passed",
-          "duration": 0.56,
+          "duration": 1.39,
           "failureMessages": []
         },
         {
@@ -602,7 +1586,7 @@
             "signAccessToken() & verifyAccessToken()"
           ],
           "status": "passed",
-          "duration": 0.2,
+          "duration": 0.18,
           "failureMessages": []
         },
         {
@@ -613,7 +1597,7 @@
             "extractBearerTokenFromHeader()"
           ],
           "status": "passed",
-          "duration": 0.16,
+          "duration": 0.15,
           "failureMessages": []
         },
         {
@@ -624,7 +1608,7 @@
             "extractBearerTokenFromHeader()"
           ],
           "status": "passed",
-          "duration": 0.1,
+          "duration": 0.07,
           "failureMessages": []
         },
         {
@@ -646,7 +1630,7 @@
             "resolveOwnerKeyFromInputs()"
           ],
           "status": "passed",
-          "duration": 0.06,
+          "duration": 0.05,
           "failureMessages": []
         },
         {
@@ -668,7 +1652,7 @@
             "normalizeEmail(), isValidEmail(), & validateRegistrationInput()"
           ],
           "status": "passed",
-          "duration": 0.49,
+          "duration": 0.6,
           "failureMessages": []
         }
       ]
@@ -677,10 +1661,10 @@
       "name": "src/__tests__/unit/cart.unit.test.ts",
       "type": "unit",
       "status": "passed",
-      "durationMs": 6,
-      "passed": 6,
+      "durationMs": 8,
+      "passed": 8,
       "failed": 0,
-      "total": 6,
+      "total": 8,
       "assertions": [
         {
           "title": "returns zeros for an empty cart",
@@ -690,7 +1674,7 @@
             "calculateCartTotals()"
           ],
           "status": "passed",
-          "duration": 0.95,
+          "duration": 2.21,
           "failureMessages": []
         },
         {
@@ -701,7 +1685,7 @@
             "calculateCartTotals()"
           ],
           "status": "passed",
-          "duration": 0.1,
+          "duration": 0.14,
           "failureMessages": []
         },
         {
@@ -712,7 +1696,7 @@
             "validateCartQuantity()"
           ],
           "status": "passed",
-          "duration": 0.44,
+          "duration": 0.5,
           "failureMessages": []
         },
         {
@@ -734,18 +1718,40 @@
             "validateCartItemsInput()"
           ],
           "status": "passed",
-          "duration": 0.12,
+          "duration": 0.11,
           "failureMessages": []
         },
         {
-          "title": "reads joined product rows and computes totals for the given ownerKey",
-          "fullName": "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite) getCartSnapshot() (isolated :memory: SQLite) reads joined product rows and computes totals for the given ownerKey",
+          "title": "reads joined product rows and preserves stable insertion order after quantity updates",
+          "fullName": "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite) getCartSnapshot() (isolated :memory: SQLite) reads joined product rows and preserves stable insertion order after quantity updates",
           "ancestorTitles": [
             "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite)",
             "getCartSnapshot() (isolated :memory: SQLite)"
           ],
           "status": "passed",
-          "duration": 4.44,
+          "duration": 4.25,
+          "failureMessages": []
+        },
+        {
+          "title": "applies WELCOME15 (15% off) and NEWSLETTER10 ($10 cap) case-insensitively",
+          "fullName": "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite) applyPromoCode() & calculateCheckoutSummary() (Pure Functions) applies WELCOME15 (15% off) and NEWSLETTER10 ($10 cap) case-insensitively",
+          "ancestorTitles": [
+            "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite)",
+            "applyPromoCode() & calculateCheckoutSummary() (Pure Functions)"
+          ],
+          "status": "passed",
+          "duration": 0.19,
+          "failureMessages": []
+        },
+        {
+          "title": "computes delivery threshold, discount, and final total accurately",
+          "fullName": "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite) applyPromoCode() & calculateCheckoutSummary() (Pure Functions) computes delivery threshold, discount, and final total accurately",
+          "ancestorTitles": [
+            "Cart Helper Unit Tests (Pure Functions & In-Memory SQLite)",
+            "applyPromoCode() & calculateCheckoutSummary() (Pure Functions)"
+          ],
+          "status": "passed",
+          "duration": 0.25,
           "failureMessages": []
         }
       ]
@@ -754,7 +1760,7 @@
       "name": "src/__tests__/unit/db.unit.test.ts",
       "type": "unit",
       "status": "passed",
-      "durationMs": 6,
+      "durationMs": 7,
       "passed": 5,
       "failed": 0,
       "total": 5,
@@ -767,7 +1773,7 @@
             "mapProductRow()"
           ],
           "status": "passed",
-          "duration": 1.37,
+          "duration": 1.62,
           "failureMessages": []
         },
         {
@@ -778,7 +1784,7 @@
             "mapProductRow()"
           ],
           "status": "passed",
-          "duration": 0.32,
+          "duration": 0.27,
           "failureMessages": []
         },
         {
@@ -789,29 +1795,29 @@
             "mapReviewRow()"
           ],
           "status": "passed",
-          "duration": 0.18,
+          "duration": 0.13,
           "failureMessages": []
         },
         {
-          "title": "creates all 12 tables and query indexes",
-          "fullName": "Database Layer Unit Tests getDb() schema initialization & seeding creates all 12 tables and query indexes",
+          "title": "creates all 12 tables and query indexes without implicit seed data",
+          "fullName": "Database Layer Unit Tests getDb() schema initialization & skill seeding creates all 12 tables and query indexes without implicit seed data",
           "ancestorTitles": [
             "Database Layer Unit Tests",
-            "getDb() schema initialization & seeding"
+            "getDb() schema initialization & skill seeding"
           ],
           "status": "passed",
-          "duration": 3.27,
+          "duration": 1.61,
           "failureMessages": []
         },
         {
-          "title": "seeds expected record counts idempotently",
-          "fullName": "Database Layer Unit Tests getDb() schema initialization & seeding seeds expected record counts idempotently",
+          "title": "seeds expected record counts idempotently via onboard-seed-data skill",
+          "fullName": "Database Layer Unit Tests getDb() schema initialization & skill seeding seeds expected record counts idempotently via onboard-seed-data skill",
           "ancestorTitles": [
             "Database Layer Unit Tests",
-            "getDb() schema initialization & seeding"
+            "getDb() schema initialization & skill seeding"
           ],
           "status": "passed",
-          "duration": 1.45,
+          "duration": 3.19,
           "failureMessages": []
         }
       ]
@@ -832,7 +1838,7 @@
             "OpenAPI Specification Unit Tests"
           ],
           "status": "passed",
-          "duration": 0.8,
+          "duration": 1.14,
           "failureMessages": []
         },
         {
@@ -842,7 +1848,7 @@
             "OpenAPI Specification Unit Tests"
           ],
           "status": "passed",
-          "duration": 1.46,
+          "duration": 1.69,
           "failureMessages": []
         },
         {
@@ -852,7 +1858,7 @@
             "OpenAPI Specification Unit Tests"
           ],
           "status": "passed",
-          "duration": 3.26,
+          "duration": 2.77,
           "failureMessages": []
         }
       ]
@@ -874,7 +1880,7 @@
             "buildProductDetailMetadata()"
           ],
           "status": "passed",
-          "duration": 0.8,
+          "duration": 1.02,
           "failureMessages": []
         },
         {
@@ -885,7 +1891,7 @@
             "buildProductDetailMetadata()"
           ],
           "status": "passed",
-          "duration": 0.12,
+          "duration": 0.11,
           "failureMessages": []
         },
         {
@@ -896,7 +1902,7 @@
             "buildProductDetailMetadata()"
           ],
           "status": "passed",
-          "duration": 0.08,
+          "duration": 0.07,
           "failureMessages": []
         },
         {
@@ -907,7 +1913,7 @@
             "calculateBundleComboPrice()"
           ],
           "status": "passed",
-          "duration": 0.11,
+          "duration": 0.09,
           "failureMessages": []
         }
       ]
@@ -916,7 +1922,7 @@
       "name": "src/__tests__/unit/query-utils.unit.test.ts",
       "type": "unit",
       "status": "passed",
-      "durationMs": 1,
+      "durationMs": 3,
       "passed": 5,
       "failed": 0,
       "total": 5,
@@ -929,7 +1935,7 @@
             "parseBooleanParam()"
           ],
           "status": "passed",
-          "duration": 0.81,
+          "duration": 1.02,
           "failureMessages": []
         },
         {
@@ -940,7 +1946,7 @@
             "parseNumberParam()"
           ],
           "status": "passed",
-          "duration": 0.18,
+          "duration": 0.52,
           "failureMessages": []
         },
         {
@@ -951,7 +1957,7 @@
             "parseBrandsParam()"
           ],
           "status": "passed",
-          "duration": 0.38,
+          "duration": 1.03,
           "failureMessages": []
         },
         {
@@ -962,7 +1968,7 @@
             "clampPagination()"
           ],
           "status": "passed",
-          "duration": 0.18,
+          "duration": 0.4,
           "failureMessages": []
         },
         {
@@ -973,7 +1979,7 @@
             "calculateTotalPages()"
           ],
           "status": "passed",
-          "duration": 0.13,
+          "duration": 0.14,
           "failureMessages": []
         }
       ]
@@ -982,7 +1988,7 @@
       "name": "src/__tests__/unit/reviews.unit.test.ts",
       "type": "unit",
       "status": "passed",
-      "durationMs": 3,
+      "durationMs": 5,
       "passed": 7,
       "failed": 0,
       "total": 7,
@@ -995,7 +2001,7 @@
             "parsePositiveInt()"
           ],
           "status": "passed",
-          "duration": 1.09,
+          "duration": 2.17,
           "failureMessages": []
         },
         {
@@ -1006,7 +2012,7 @@
             "parsePositiveInt()"
           ],
           "status": "passed",
-          "duration": 0.13,
+          "duration": 0.27,
           "failureMessages": []
         },
         {
@@ -1017,7 +2023,7 @@
             "deriveAuthorName()"
           ],
           "status": "passed",
-          "duration": 0.37,
+          "duration": 0.45,
           "failureMessages": []
         },
         {
@@ -1028,7 +2034,7 @@
             "calculateReviewSummary()"
           ],
           "status": "passed",
-          "duration": 0.4,
+          "duration": 1.04,
           "failureMessages": []
         },
         {
@@ -1039,7 +2045,7 @@
             "calculateReviewSummary()"
           ],
           "status": "passed",
-          "duration": 0.1,
+          "duration": 0.21,
           "failureMessages": []
         },
         {
@@ -1050,7 +2056,7 @@
             "validateReviewInput()"
           ],
           "status": "passed",
-          "duration": 0.11,
+          "duration": 0.23,
           "failureMessages": []
         },
         {
@@ -1061,7 +2067,7 @@
             "validateReviewInput()"
           ],
           "status": "passed",
-          "duration": 0.36,
+          "duration": 1.14,
           "failureMessages": []
         }
       ]

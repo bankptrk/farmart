@@ -121,7 +121,7 @@ export function getCartSnapshot(ownerKey: string): CartPayload {
        FROM cart_items c
        INNER JOIN products p ON p.id = c.product_id
        WHERE c.owner_key = ?
-       ORDER BY c.updated_at ASC, c.rowid ASC`
+       ORDER BY c.rowid ASC`
     )
     .all(ownerKey) as unknown as CartItemPayload[];
 

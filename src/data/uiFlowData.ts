@@ -122,8 +122,8 @@ export const PROJECT_PAGES: UIPageMetadata[] = [
     stats: {
       sectionsCount: 6,
       componentsCount: 10,
-      outgoingCount: 7,
-      incomingCount: 5,
+      outgoingCount: 8,
+      incomingCount: 6,
     },
   },
   {
@@ -140,7 +140,7 @@ export const PROJECT_PAGES: UIPageMetadata[] = [
     badgeText: "text-emerald-800",
     borderColor: "border-emerald-400",
     description:
-      "Complete catalog of 24 products supporting URL query filters (?category, ?q), sidebar facet controls, 6 sort modes, Grid/List view switching, and Quick View modal inspection.",
+      "Complete catalog of 41 products supporting URL query filters (?category, ?q), sidebar facet controls, 6 sort modes, Grid/List view switching, and Quick View modal inspection.",
     queryParams: ["?category={dept}", "?q={search}", "?onSale=true"],
     components: [
       "Header",
@@ -177,7 +177,7 @@ export const PROJECT_PAGES: UIPageMetadata[] = [
       {
         name: "Catalog Grid / List & Quick View",
         component: "<ProductCard /> + <Pagination />",
-        description: "24 product cards linking to dynamic detail pages or opening the Quick View modal overlay.",
+        description: "Product cards linking to dynamic detail pages or opening the Quick View modal overlay.",
         hasOutgoingLink: true,
         linkTarget: "/products/[id]",
       },
@@ -185,8 +185,8 @@ export const PROJECT_PAGES: UIPageMetadata[] = [
     stats: {
       sectionsCount: 4,
       componentsCount: 9,
-      outgoingCount: 6,
-      incomingCount: 9,
+      outgoingCount: 7,
+      incomingCount: 10,
     },
   },
   {
@@ -203,8 +203,8 @@ export const PROJECT_PAGES: UIPageMetadata[] = [
     badgeText: "text-sky-800",
     borderColor: "border-sky-400",
     description:
-      "Dynamic product route (e.g. prod-1 to prod-24) featuring a 4-angle image gallery with fullscreen zoom, buy box, Frequently Bought Together bundle builder, 4 detail tabs, and related product recommendations.",
-    queryParams: ["[id] (prod-1 .. prod-24)"],
+      "Dynamic product route across all 41 SQLite products featuring a 4-angle image gallery with fullscreen zoom, buy box, Frequently Bought Together bundle builder, 4 detail tabs, and related product recommendations.",
+    queryParams: ["[id] (prod-1 .. jl-7)"],
     components: [
       "Header",
       "Breadcrumbs",
@@ -231,7 +231,7 @@ export const PROJECT_PAGES: UIPageMetadata[] = [
         component: "Gallery + <QuantityStepper /> + <Badge />",
         description: "4-angle photo switcher, enlarge modal trigger, clickable category pill, stock meter, and Add to Cart CTA.",
         hasOutgoingLink: true,
-        linkTarget: "/products?category=...",
+        linkTarget: "/products?category=..., /cart",
       },
       {
         name: "Frequently Bought Together & Tabs",
@@ -249,7 +249,70 @@ export const PROJECT_PAGES: UIPageMetadata[] = [
     stats: {
       sectionsCount: 4,
       componentsCount: 10,
-      outgoingCount: 6,
+      outgoingCount: 7,
+      incomingCount: 4,
+    },
+  },
+  {
+    id: "page-cart",
+    route: "/cart",
+    sampleHref: "/cart",
+    title: "Shopping Cart & Checkout",
+    subtitle: "SQLite-Backed Basket, Vouchers & Order Confirmation",
+    filePath: "src/app/cart/page.tsx",
+    routeType: "Static Route",
+    accentColor: "#f59e0b",
+    pastelBg: "bg-[#fef3c7]",
+    badgeBg: "bg-amber-100",
+    badgeText: "text-amber-950",
+    borderColor: "border-amber-400",
+    description:
+      "Full persistent shopping cart synchronized with SQLite (/api/cart, /api/cart/items, /api/wishlist). Supports live quantity editing, item removal, free delivery progress ($35+), voucher codes (WELCOME15, NEWSLETTER10), quick-add picks, and order checkout confirmation.",
+    components: [
+      "Header",
+      "Breadcrumbs",
+      "QuantityStepper",
+      "Dialog",
+      "TrustBadges",
+      "Footer",
+      "CartToast",
+    ],
+    modals: [
+      "Clear Cart Confirmation (<Dialog variant='danger' size='sm' />)",
+      "Delivery Order Checkout (<Dialog size='md' />)",
+    ],
+    sections: [
+      {
+        name: "Breadcrumb & Cart Header",
+        component: "<Breadcrumbs />",
+        description: "Path navigation (Home ➔ Shopping Cart), live item count, and Continue Shopping shortcut.",
+        hasOutgoingLink: true,
+        linkTarget: "/, /products",
+      },
+      {
+        name: "Free Delivery Bar & Cart Line Items",
+        component: "Cart List + <QuantityStepper />",
+        description: "SQLite-synced line items with quantity updates (PATCH), save to wishlist, remove (DELETE), and Clear Cart.",
+        hasOutgoingLink: true,
+        linkTarget: "/products/[id]",
+      },
+      {
+        name: "Order Summary, Vouchers & Checkout",
+        component: "Sticky Summary + <Dialog />",
+        description: "Promo codes (WELCOME15 / NEWSLETTER10), cold-chain delivery window selector, and checkout receipt flow.",
+      },
+      {
+        name: "Frequently Added Fresh Picks",
+        component: "Live SQLite Recommendations",
+        description: "In-stock grocery recommendations with 1-click Add to Cart and links to product details.",
+        hasOutgoingLink: true,
+        linkTarget: "/products/[id], /products",
+      },
+    ],
+    stats: {
+      sectionsCount: 4,
+      componentsCount: 7,
+      outgoingCount: 3,
       incomingCount: 3,
     },
   },
@@ -578,9 +641,77 @@ export const PAGE_FLOW_LINKS: PageLinkDetail[] = [
     targetPageId: "page-home",
     triggerComponent: "<UIPageNode /> & Inspector",
     triggerLabel: "Open Live Page Buttons",
-    targetHref: "/, /products, /products/prod-1, /design",
+    targetHref: "/, /products, /products/prod-1, /cart, /design",
     category: "system",
     description:
       "Clicking 'Open Page' on any UI Page Component node or inside the Page Flow Inspector navigates directly to that live route.",
+  },
+
+  // 11. Shopping Cart (/cart) Navigation Flows
+  {
+    id: "link-home-to-cart",
+    sourcePageId: "page-home",
+    targetPageId: "page-cart",
+    triggerComponent: "<Header /> & <CartToast />",
+    triggerLabel: "Your Cart Button / View Cart Toast",
+    targetHref: "/cart",
+    category: "shopping",
+    description:
+      "Clicking 'Your Cart' in the global Header or the 'View Cart' action inside CartToast opens the SQLite-backed Shopping Cart page.",
+  },
+  {
+    id: "link-products-to-cart",
+    sourcePageId: "page-products",
+    targetPageId: "page-cart",
+    triggerComponent: "<Header /> & <CartToast />",
+    triggerLabel: "Your Cart Button / View Cart Toast",
+    targetHref: "/cart",
+    category: "shopping",
+    description:
+      "After adding products from the catalog, clicking 'Your Cart' in the Header or 'View Cart' in the toast navigates to /cart.",
+  },
+  {
+    id: "link-detail-to-cart",
+    sourcePageId: "page-product-detail",
+    targetPageId: "page-cart",
+    triggerComponent: "<Header /> & <CartToast />",
+    triggerLabel: "Your Cart Button / View Cart Toast",
+    targetHref: "/cart",
+    category: "shopping",
+    description:
+      "After adding a product or bundle on /products/[id], clicking 'Your Cart' or the toast shortcut transitions to checkout in /cart.",
+  },
+  {
+    id: "link-cart-to-products",
+    sourcePageId: "page-cart",
+    targetPageId: "page-products",
+    triggerComponent: "Cart Actions & Empty State",
+    triggerLabel: "Continue Shopping / Browse All Groceries",
+    targetHref: "/products & /products?onSale=true",
+    category: "shopping",
+    description:
+      "Clicking 'Continue Shopping', 'Add More Groceries', or empty-state CTAs returns the shopper to the product catalog.",
+  },
+  {
+    id: "link-cart-to-detail",
+    sourcePageId: "page-cart",
+    targetPageId: "page-product-detail",
+    triggerComponent: "Cart Line Item & Fresh Picks",
+    triggerLabel: "Click Product Thumbnail / Title",
+    targetHref: "/products/[id]",
+    category: "shopping",
+    description:
+      "Clicking any line item or recommended fresh pick on /cart opens that product's detail page.",
+  },
+  {
+    id: "link-cart-to-home",
+    sourcePageId: "page-cart",
+    targetPageId: "page-home",
+    triggerComponent: "<Breadcrumbs /> & <Header />",
+    triggerLabel: "Breadcrumb Home / Farmart Logo",
+    targetHref: "/",
+    category: "breadcrumb",
+    description:
+      "Clicking Home in the breadcrumb trail or the Farmart logo from /cart returns to the home storefront.",
   },
 ];

@@ -43,8 +43,9 @@ next-env.d.ts
 *storybook.log
 storybook-static
 
-# impeccable local configs
+# impeccable local configs & runtime cache
 .impeccable/*.local.json
+.impeccable/hook.cache.json
 
 # local sqlite database & raw test json
 /data/*.db*

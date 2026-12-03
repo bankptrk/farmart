@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { resetDbForTesting } from "@/lib/db";
+import { seedTestDb } from "../helpers/seed-test-db";
 import { GET as getHello } from "@/app/api/hello/route";
 import { GET as getDocs } from "@/app/api/docs/route";
 import { GET as getBanners } from "@/app/api/storefront/banners/route";
@@ -12,6 +13,7 @@ describe("System & Storefront API Integration Tests", () => {
   beforeEach(() => {
     process.env.FARMART_DB_PATH = ":memory:";
     resetDbForTesting();
+    seedTestDb();
   });
 
   afterEach(() => {

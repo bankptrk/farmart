@@ -10,17 +10,16 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { register } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { DatabaseSync } from "node:sqlite";
+import { seedDatabase } from "./seed-db.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const repoRoot = path.resolve(__dirname, "../../../..");
 
 function resolveAppDir(root) {
-  // Prefer known directory names, then scan immediate subdirectories for src/lib/db.ts
-  const candidates = ["farmart", "frontend", "."];
+  const candidates = [".", "farmart", "frontend"];
   for (const name of candidates) {
     const dir = path.resolve(root, name);
     if (fs.existsSync(path.join(dir, "src", "lib", "db.ts"))) {
@@ -112,28 +111,6 @@ if (isReset) {
   console.log(`Removed existing database files for reset: ${dbPath}`);
 }
 
-// Register @/ alias resolver so we reuse src/lib/db.ts directly (single source of truth)
-register(
-  "data:text/javascript," +
-    encodeURIComponent(`
-      import { pathToFileURL } from "node:url";
-      import path from "node:path";
-      import fs from "node:fs";
-      const appRoot = ${JSON.stringify(appDir)};
-      export async function resolve(specifier, context, nextResolve) {
-        if (specifier.startsWith("@/")) {
-          const base = path.join(appRoot, "src", specifier.slice(2));
-          for (const ext of [".ts", ".tsx", "/index.ts", ""]) {
-            if (fs.existsSync(base + ext) && fs.statSync(base + ext).isFile()) {
-              return { url: pathToFileURL(base + ext).href, shortCircuit: true };
-            }
-          }
-        }
-        return nextResolve(specifier, context);
-      }
-    `)
-);
-
 process.env.FARMART_DB_PATH = dbPath;
 
 const dbModuleUrl = pathToFileURL(
@@ -142,11 +119,14 @@ const dbModuleUrl = pathToFileURL(
 const { getDb, resetDbForTesting } = await import(dbModuleUrl);
 
 const db = getDb();
+const inserted = seedDatabase(db);
 printCounts(db);
 resetDbForTesting();
 
-console.log(
-  isReset
-    ? "Done: Database reset and re-seeded successfully."
-    : "Done: Database initialized and seeded (idempotent)."
-);
+if (isReset) {
+  console.log("Done: Database reset and re-seeded successfully.");
+} else if (inserted) {
+  console.log("Done: Database initialized and seeded from skill resources.");
+} else {
+  console.log("Done: Database already seeded (idempotent, no rows modified).");
+}

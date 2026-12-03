@@ -13,6 +13,13 @@ const dirname =
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   test: {
+    coverage: {
+      provider: 'v8',
+      reportsDirectory: './coverage',
+      reporter: ['text', 'json-summary', 'html'],
+      include: ['src/lib/**/*.ts', 'src/app/api/**/*.ts'],
+      exclude: ['src/**/*.d.ts', 'src/__tests__/**'],
+    },
     projects: [
       {
         resolve: {

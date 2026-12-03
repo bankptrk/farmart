@@ -242,6 +242,44 @@ function MiniPageWireframe({ route }: { route: string }) {
     );
   }
 
+  if (route === "/cart") {
+    return (
+      <div
+        aria-hidden="true"
+        className="bg-[#f7f8fa] rounded-xl p-2.5 border border-gray-200/80 space-y-2 select-none"
+      >
+        <div className="flex items-center justify-between text-[10px] bg-white px-2 py-1 rounded border border-gray-100">
+          <span className="font-bold text-gray-900">Shopping Cart</span>
+          <span className="text-[9px] bg-emerald-50 text-emerald-800 px-1.5 rounded font-bold">
+            Free Delivery $35+
+          </span>
+        </div>
+        <div className="grid grid-cols-12 gap-1.5">
+          <div className="col-span-7 bg-white rounded-lg p-1.5 border border-gray-100 space-y-1">
+            <div className="flex items-center justify-between text-[9px]">
+              <span className="font-bold text-gray-800 truncate">Strawberries ×2</span>
+              <span className="font-mono font-bold text-gray-900">$17.00</span>
+            </div>
+            <div className="flex items-center justify-between text-[9px]">
+              <span className="font-bold text-gray-800 truncate">Salmon Fillets ×1</span>
+              <span className="font-mono font-bold text-gray-900">$15.80</span>
+            </div>
+            <div className="text-[8px] text-amber-800 font-semibold pt-0.5">
+              SQLite /api/cart synced
+            </div>
+          </div>
+          <div className="col-span-5 bg-white rounded-lg p-1.5 border border-gray-100 flex flex-col justify-between">
+            <span className="text-[9px] font-bold text-gray-700">Summary</span>
+            <span className="text-[10px] font-mono font-black text-gray-900">$32.80</span>
+            <div className="bg-[#fab528] rounded py-0.5 text-[8px] font-bold text-gray-900 text-center">
+              Checkout
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (route === "/design") {
     return (
       <div

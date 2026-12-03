@@ -7,6 +7,7 @@ import {
   type ProductReviewRow,
   type ProductRow,
 } from "@/lib/db";
+import { seedDatabase } from "../helpers/seed-test-db";
 
 describe("Database Layer Unit Tests", () => {
   beforeEach(() => {
@@ -131,8 +132,8 @@ describe("Database Layer Unit Tests", () => {
     });
   });
 
-  describe("getDb() schema initialization & seeding", () => {
-    it("creates all 12 tables and query indexes", () => {
+  describe("getDb() schema initialization & skill seeding", () => {
+    it("creates all 12 tables and query indexes without implicit seed data", () => {
       const db = getDb();
 
       const tables = db
@@ -174,12 +175,20 @@ describe("Database Layer Unit Tests", () => {
         "idx_recently_viewed_owner_time",
         "idx_wishlist_items_owner",
       ]);
+
+      const productCount = Number(
+        (db.prepare("SELECT COUNT(*) as c FROM products").get() as { c: number }).c
+      );
+      expect(productCount).toBe(0);
     });
 
-    it("seeds expected record counts idempotently", () => {
+    it("seeds expected record counts idempotently via onboard-seed-data skill", () => {
       const db1 = getDb();
       const db2 = getDb();
       expect(db1).toBe(db2);
+
+      expect(seedDatabase(db1)).toBe(true);
+      expect(seedDatabase(db1)).toBe(false);
 
       const countOf = (sql: string) =>
         Number((db1.prepare(sql).get() as { c: number }).c);

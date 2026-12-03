@@ -493,22 +493,26 @@ export default function Header() {
             </button>
 
             {/* Cart */}
-            <div className="flex items-center gap-2 cursor-pointer group">
+            <Link
+              href="/cart"
+              aria-label={`View shopping cart (${cartCount} items, $${cartTotal.toFixed(2)})`}
+              className="flex items-center gap-2 cursor-pointer group rounded-lg px-2 py-1 -mx-2 hover:bg-amber-50/70 transition-colors focus-visible:outline-2 focus-visible:outline-[#fab528]"
+            >
               <div className="relative p-1">
-                <ShoppingBag className="w-5 h-5 text-gray-700 group-hover:text-amber-500 transition-colors" />
-                <span className="absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] rounded-full bg-[#fab528] text-gray-900 text-[10px] font-bold font-mono flex items-center justify-center px-1 shadow-2xs">
+                <ShoppingBag className="w-5 h-5 text-gray-700 group-hover:text-amber-600 transition-colors" />
+                <span className="absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] rounded-full bg-[#fab528] text-gray-900 text-[10px] font-bold font-mono tabular-nums flex items-center justify-center px-1 shadow-2xs">
                   {cartCount}
                 </span>
               </div>
               <div className="hidden sm:block leading-tight text-left">
-                <span className="text-[10px] uppercase font-bold text-gray-400 block">
+                <span className="text-[10px] uppercase font-bold text-gray-500 block">
                   Your Cart
                 </span>
-                <span className="text-xs font-bold font-mono text-gray-900 group-hover:text-amber-600 transition-colors">
+                <span className="text-xs font-bold font-mono tabular-nums text-gray-900 group-hover:text-amber-700 transition-colors">
                   ${cartTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
-            </div>
+            </Link>
           </div>
         </div>
       </div>

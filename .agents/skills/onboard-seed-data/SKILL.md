@@ -43,25 +43,28 @@ Run the helper script [scripts/seed.mjs](./scripts/seed.mjs) from the repository
   node .agents/skills/onboard-seed-data/scripts/seed.mjs --db /path/to/custom.db
   ```
 
-This script reuses `src/lib/db.ts` as the single source of truth so seed data
-never drifts from the application schema. See
+This skill owns the canonical seed dataset ([resources/seed-data.json](./resources/seed-data.json))
+and reusable seeder ([scripts/seed-db.mjs](./scripts/seed-db.mjs)), while
+`src/lib/db.ts` handles SQLite schema initialization and connection management
+only (no embedded seed data in `src/lib/`). See
 [references/seed-schema.md](./references/seed-schema.md) for the full table
 schema and expected row counts.
 
 ## Step 2: Validate Seeded Data & Backend Health
 
-1. Confirm all 8 SQLite tables are populated with expected counts:
+1. Confirm all seeded SQLite tables are populated with expected counts:
    ```bash
    node .agents/skills/onboard-seed-data/scripts/seed.mjs --verify-only
    ```
    Expected baseline counts: `hero_slides: 2`, `promo_banners: 1`,
    `categories: 8`, `brand_offers: 4`, `products (total): 41` (`catalog: 41`,
-   `top_saver: 4`, `best_seller: 6`, `just_landing: 7`), `deal_campaigns: 1`.
+   `top_saver: 4`, `best_seller: 6`, `just_landing: 7`), `deal_campaigns: 1`,
+   `product_reviews: 6`.
 2. Run the backend unit & integration test suite and refresh the test report data:
    ```bash
    npm run test:report
    ```
-   Confirm all tests pass (`36/36`) and `src/data/testReport.json` is updated.
+   Confirm all backend tests pass and `src/data/testReport.json` is updated.
 
 ## Step 3: Start Development Server
 

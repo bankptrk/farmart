@@ -17,7 +17,8 @@ the Mermaid ER diagram synchronized whenever the schema changes.
 ## Overview
 - **Engine**: SQLite 3 via Node.js built-in `node:sqlite` (`DatabaseSync`, WAL mode, foreign keys enabled)
 - **Database File**: `data/farmart.db` (overridable via `FARMART_DB_PATH`; tests use `:memory:`)
-- **Schema & Seed Implementation**: `src/lib/db.ts`
+- **Schema & Connection Layer**: `src/lib/db.ts` (schema initialization & row mappers only — no embedded seed data)
+- **Canonical Seed Data & Seeder**: `.agents/skills/onboard-seed-data/resources/seed-data.json` & `.agents/skills/onboard-seed-data/scripts/seed-db.mjs` (CLI: `node .agents/skills/onboard-seed-data/scripts/seed.mjs`)
 - **Visual Diagram Page**: `/mermaid` (reads [references/schema.mmd](./references/schema.mmd) directly)
 
 ## Entity Relationship Diagram (Mermaid)
@@ -172,11 +173,12 @@ erDiagram
 ## Mandatory Update Checklist (When Modifying Schema or Features)
 
 Whenever you add, alter, or remove tables, columns, indexes, or relationships:
-1. Update the DDL and seed logic in `src/lib/db.ts`.
-2. Update [references/schema.mmd](./references/schema.mmd) (this automatically updates the `/mermaid` web page).
-3. Keep the embedded Mermaid block and Table Reference in this `SKILL.md` in sync with `references/schema.mmd`.
-4. Update `.agents/skills/onboard-seed-data/references/seed-schema.md` if table counts or seeded rows changed.
-5. Re-seed and verify:
+1. Update the DDL (`initSchema`) in `src/lib/db.ts` (schema & connection only — never embed seed data in `src/lib/`).
+2. Update `.agents/skills/onboard-seed-data/resources/seed-data.json` and `.agents/skills/onboard-seed-data/scripts/seed-db.mjs` if schema columns or seeded rows changed.
+3. Update [references/schema.mmd](./references/schema.mmd) (this automatically updates the `/mermaid` web page).
+4. Keep the embedded Mermaid block and Table Reference in this `SKILL.md` in sync with `references/schema.mmd`.
+5. Update `.agents/skills/onboard-seed-data/references/seed-schema.md` if table counts or seeded rows changed.
+6. Re-seed and verify:
    ```bash
    node .agents/skills/onboard-seed-data/scripts/seed.mjs --reset
    npm run test:report

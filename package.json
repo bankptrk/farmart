@@ -10,7 +10,8 @@
     "test:unit": "vitest run --project backend src/__tests__/unit",
     "test:integration": "vitest run --project backend src/__tests__/integration",
     "test:backend": "vitest run --project backend",
-    "test:report": "vitest run --project backend --reporter=default --reporter=json --outputFile=data/test-results.json && node scripts/generate-test-report.mjs",
+    "test:coverage": "vitest run --project backend --coverage",
+    "test:report": "vitest run --project backend --coverage --reporter=default --reporter=json --outputFile=data/test-results.json && node scripts/generate-test-report.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
